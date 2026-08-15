@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Çay & Simit — Pure CSS Art | #frontendchallenge</title>
+<style>
+/* ==========================================================================
+   ÇAY & SİMİT · 100% hand-written HTML + CSS
+   ---------------------------------------------------------------------------
+   No external imagery of any kind (PNG / SVG / icon fonts / data-URIs).
+   Key techniques used for realism:
+     · clip-path polygon(evenodd) → true glass flesh + tea-on-wall shadow band
+     · backdrop-filter → out-of-focus background (depth of field)
+     · conic strips whose phase shifts with radius → the simit's spiral twist
+     · 325 sesame seeds + 58 crust bubbles: layered box-shadows
+     · ultra-fine surface grain built from non-overlapping dot grids
+   The scene is built in "em"; a single font-size line scales everything.
+   ========================================================================== */
+
+:root{
+  --wall-1:#0d0804;  --wall-2:#2a1a0c;
+  --wood-1:#8a5b31;  --wood-2:#5a3415;  --wood-3:#38200e;  --wood-4:#1f1108;
+
+  /* "tavşan kanı" — rabbit-blood red tea */
+  --tea-1:#d2560f;  --tea-2:#a02c06;  --tea-3:#6f1802;  --tea-4:#3c0a01;
+
+  --porcelain:#fffdf8;  --porc-2:#eee5d4;  --porc-3:#c8bba4;
+  --red:#c9202a;        --red-deep:#911016;
+
+  --dough-hi:#edaf53; --dough-1:#cc8330; --dough-2:#a1571a;
+  --dough-3:#733607;  --dough-4:#3f1c03;
+  --ses-1:#f9f0dc;    --ses-2:#e6cd9c;   --ses-3:#c79f61;
+
+  --steam:255,248,238;
+  --stage-w:45em; --stage-h:32em;
+
+  /* --- glass silhouette: percentage polygons sampled from Béziers -------- */
+  --g-outer:polygon(
+    10.00% 2.40%, 10.61% 3.23%, 12.41% 4.04%, 15.36% 4.80%, 19.36% 5.49%, 24.29% 6.08%,
+    30.00% 6.56%, 36.32% 6.91%, 43.05% 7.13%, 50.00% 7.20%, 56.95% 7.13%, 63.68% 6.91%,
+    70.00% 6.56%, 75.71% 6.08%, 80.64% 5.49%, 84.64% 4.80%, 87.59% 4.04%, 89.39% 3.23%,
+    90.00% 2.40%, 89.07% 8.87%, 87.83% 15.09%, 86.34% 21.09%, 84.67% 26.87%, 82.86% 32.47%,
+    81.00% 37.90%, 79.14% 43.18%, 77.33% 48.33%, 75.66% 53.36%, 74.17% 58.31%, 72.93% 63.18%,
+    72.00% 68.00%, 71.78% 70.11%, 71.86% 72.06%, 72.18% 73.86%, 72.70% 75.53%, 73.39% 77.08%,
+    74.19% 78.55%, 75.06% 79.94%, 75.96% 81.27%, 76.85% 82.57%, 77.68% 83.84%, 78.41% 85.11%,
+    79.00% 86.40%, 79.33% 88.16%, 79.31% 89.85%, 78.97% 91.44%, 78.31% 92.92%, 77.36% 94.28%,
+    76.13% 95.50%, 74.62% 96.57%, 72.85% 97.48%, 70.84% 98.21%, 68.61% 98.75%, 66.15% 99.09%,
+    63.50% 99.20%, 36.50% 99.20%, 33.85% 99.09%, 31.39% 98.75%, 29.16% 98.21%, 27.15% 97.48%,
+    25.38% 96.57%, 23.88% 95.50%, 22.64% 94.28%, 21.69% 92.92%, 21.03% 91.44%, 20.69% 89.85%,
+    20.67% 88.16%, 21.00% 86.40%, 21.59% 85.11%, 22.32% 83.84%, 23.15% 82.57%, 24.04% 81.27%,
+    24.94% 79.94%, 25.81% 78.55%, 26.61% 77.08%, 27.30% 75.53%, 27.82% 73.86%, 28.14% 72.06%,
+    28.22% 70.11%, 28.00% 68.00%, 27.07% 63.18%, 25.83% 58.31%, 24.34% 53.36%, 22.67% 48.33%,
+    20.86% 43.18%, 19.00% 37.90%, 17.14% 32.47%, 15.33% 26.87%, 13.66% 21.09%, 12.17% 15.09%,
+    10.93% 8.87%, 10.00% 2.40%);
+  --g-in:polygon(
+    11.04% 4.94%, 11.63% 5.75%, 13.39% 6.54%, 16.26% 7.28%, 20.15% 7.94%, 24.96% 8.52%,
+    30.52% 8.99%, 36.67% 9.33%, 43.23% 9.54%, 50.00% 9.61%, 56.77% 9.54%, 63.33% 9.33%,
+    69.48% 8.99%, 75.04% 8.52%, 79.85% 7.94%, 83.74% 7.28%, 86.61% 6.54%, 88.37% 5.75%,
+    88.96% 4.94%, 88.06% 11.24%, 86.85% 17.30%, 85.40% 23.14%, 83.77% 28.78%, 82.01% 34.23%,
+    80.19% 39.51%, 78.38% 44.66%, 76.62% 49.67%, 74.99% 54.58%, 73.54% 59.39%, 72.33% 64.14%,
+    71.43% 68.83%, 71.22% 70.89%, 71.29% 72.78%, 71.60% 74.54%, 72.11% 76.16%, 72.78% 77.68%,
+    73.56% 79.11%, 74.41% 80.46%, 75.29% 81.76%, 76.15% 83.02%, 76.96% 84.26%, 77.67% 85.50%,
+    78.25% 86.75%, 78.56% 88.47%, 78.55% 90.11%, 78.22% 91.66%, 77.58% 93.10%, 76.65% 94.43%,
+    75.45% 95.62%, 73.98% 96.66%, 72.26% 97.55%, 70.30% 98.26%, 68.12% 98.78%, 65.73% 99.11%,
+    63.15% 99.22%, 36.85% 99.22%, 34.27% 99.11%, 31.88% 98.78%, 29.70% 98.26%, 27.74% 97.55%,
+    26.02% 96.66%, 24.55% 95.62%, 23.35% 94.43%, 22.42% 93.10%, 21.78% 91.66%, 21.45% 90.11%,
+    21.44% 88.47%, 21.75% 86.75%, 22.33% 85.50%, 23.04% 84.26%, 23.85% 83.02%, 24.71% 81.76%,
+    25.59% 80.46%, 26.44% 79.11%, 27.22% 77.68%, 27.89% 76.16%, 28.40% 74.54%, 28.71% 72.78%,
+    28.78% 70.89%, 28.57% 68.83%, 27.67% 64.14%, 26.46% 59.39%, 25.01% 54.58%, 23.38% 49.67%,
+    21.62% 44.66%, 19.81% 39.51%, 17.99% 34.23%, 16.23% 28.78%, 14.60% 23.14%, 13.15% 17.30%,
+    11.94% 11.24%, 11.04% 4.94%);
+  /* outer ∖ inner → the glass flesh itself */
+  --g-wall:polygon(evenodd,
+    10.00% 2.40%, 10.61% 3.23%, 12.41% 4.04%, 15.36% 4.80%, 19.36% 5.49%, 24.29% 6.08%,
+    30.00% 6.56%, 36.32% 6.91%, 43.05% 7.13%, 50.00% 7.20%, 56.95% 7.13%, 63.68% 6.91%,
+    70.00% 6.56%, 75.71% 6.08%, 80.64% 5.49%, 84.64% 4.80%, 87.59% 4.04%, 89.39% 3.23%,
+    90.00% 2.40%, 89.07% 8.87%, 87.83% 15.09%, 86.34% 21.09%, 84.67% 26.87%, 82.86% 32.47%,
+    81.00% 37.90%, 79.14% 43.18%, 77.33% 48.33%, 75.66% 53.36%, 74.17% 58.31%, 72.93% 63.18%,
+    72.00% 68.00%, 71.78% 70.11%, 71.86% 72.06%, 72.18% 73.86%, 72.70% 75.53%, 73.39% 77.08%,
+    74.19% 78.55%, 75.06% 79.94%, 75.96% 81.27%, 76.85% 82.57%, 77.68% 83.84%, 78.41% 85.11%,
+    79.00% 86.40%, 79.33% 88.16%, 79.31% 89.85%, 78.97% 91.44%, 78.31% 92.92%, 77.36% 94.28%,
+    76.13% 95.50%, 74.62% 96.57%, 72.85% 97.48%, 70.84% 98.21%, 68.61% 98.75%, 66.15% 99.09%,
+    63.50% 99.20%, 36.50% 99.20%, 33.85% 99.09%, 31.39% 98.75%, 29.16% 98.21%, 27.15% 97.48%,
+    25.38% 96.57%, 23.88% 95.50%, 22.64% 94.28%, 21.69% 92.92%, 21.03% 91.44%, 20.69% 89.85%,
+    20.67% 88.16%, 21.00% 86.40%, 21.59% 85.11%, 22.32% 83.84%, 23.15% 82.57%, 24.04% 81.27%,
+    24.94% 79.94%, 25.81% 78.55%, 26.61% 77.08%, 27.30% 75.53%, 27.82% 73.86%, 28.14% 72.06%,
+    28.22% 70.11%, 28.00% 68.00%, 27.07% 63.18%, 25.83% 58.31%, 24.34% 53.36%, 22.67% 48.33%,
+    20.86% 43.18%, 19.00% 37.90%, 17.14% 32.47%, 15.33% 26.87%, 13.66% 21.09%, 12.17% 15.09%,
+    10.93% 8.87%, 10.00% 2.40%,
+    11.04% 4.94%, 11.63% 5.75%, 13.39% 6.54%, 16.26% 7.28%, 20.15% 7.94%, 24.96% 8.52%,
+    30.52% 8.99%, 36.67% 9.33%, 43.23% 9.54%, 50.00% 9.61%, 56.77% 9.54%, 63.33% 9.33%,
+    69.48% 8.99%, 75.04% 8.52%, 79.85% 7.94%, 83.74% 7.28%, 86.61% 6.54%, 88.37% 5.75%,
+    88.96% 4.94%, 88.06% 11.24%, 86.85% 17.30%, 85.40% 23.14%, 83.77% 28.78%, 82.01% 34.23%,
+    80.19% 39.51%, 78.38% 44.66%, 76.62% 49.67%, 74.99% 54.58%, 73.54% 59.39%, 72.33% 64.14%,
+    71.43% 68.83%, 71.22% 70.89%, 71.29% 72.78%, 71.60% 74.54%, 72.11% 76.16%, 72.78% 77.68%,
+    73.56% 79.11%, 74.41% 80.46%, 75.29% 81.76%, 76.15% 83.02%, 76.96% 84.26%, 77.67% 85.50%,
+    78.25% 86.75%, 78.56% 88.47%, 78.55% 90.11%, 78.22% 91.66%, 77.58% 93.10%, 76.65% 94.43%,
+    75.45% 95.62%, 73.98% 96.66%, 72.26% 97.55%, 70.30% 98.26%, 68.12% 98.78%, 65.73% 99.11%,
+    63.15% 99.22%, 36.85% 99.22%, 34.27% 99.11%, 31.88% 98.78%, 29.70% 98.26%, 27.74% 97.55%,
+    26.02% 96.66%, 24.55% 95.62%, 23.35% 94.43%, 22.42% 93.10%, 21.78% 91.66%, 21.45% 90.11%,
+    21.44% 88.47%, 21.75% 86.75%, 22.33% 85.50%, 23.04% 84.26%, 23.85% 83.02%, 24.71% 81.76%,
+    25.59% 80.46%, 26.44% 79.11%, 27.22% 77.68%, 27.89% 76.16%, 28.40% 74.54%, 28.71% 72.78%,
+    28.78% 70.89%, 28.57% 68.83%, 27.67% 64.14%, 26.46% 59.39%, 25.01% 54.58%, 23.38% 49.67%,
+    21.62% 44.66%, 19.81% 39.51%, 17.99% 34.23%, 16.23% 28.78%, 14.60% 23.14%, 13.15% 17.30%,
+    11.94% 11.24%, 11.04% 4.94%);
+  /* inner ∖ inner-most → dark band where tea meets the wall */
+  --g-wshadow:polygon(evenodd,
+    11.04% 4.94%, 11.63% 5.75%, 13.39% 6.54%, 16.26% 7.28%, 20.15% 7.94%, 24.96% 8.52%,
+    30.52% 8.99%, 36.67% 9.33%, 43.23% 9.54%, 50.00% 9.61%, 56.77% 9.54%, 63.33% 9.33%,
+    69.48% 8.99%, 75.04% 8.52%, 79.85% 7.94%, 83.74% 7.28%, 86.61% 6.54%, 88.37% 5.75%,
+    88.96% 4.94%, 88.06% 11.24%, 86.85% 17.30%, 85.40% 23.14%, 83.77% 28.78%, 82.01% 34.23%,
+    80.19% 39.51%, 78.38% 44.66%, 76.62% 49.67%, 74.99% 54.58%, 73.54% 59.39%, 72.33% 64.14%,
+    71.43% 68.83%, 71.22% 70.89%, 71.29% 72.78%, 71.60% 74.54%, 72.11% 76.16%, 72.78% 77.68%,
+    73.56% 79.11%, 74.41% 80.46%, 75.29% 81.76%, 76.15% 83.02%, 76.96% 84.26%, 77.67% 85.50%,
+    78.25% 86.75%, 78.56% 88.47%, 78.55% 90.11%, 78.22% 91.66%, 77.58% 93.10%, 76.65% 94.43%,
+    75.45% 95.62%, 73.98% 96.66%, 72.26% 97.55%, 70.30% 98.26%, 68.12% 98.78%, 65.73% 99.11%,
+    63.15% 99.22%, 36.85% 99.22%, 34.27% 99.11%, 31.88% 98.78%, 29.70% 98.26%, 27.74% 97.55%,
+    26.02% 96.66%, 24.55% 95.62%, 23.35% 94.43%, 22.42% 93.10%, 21.78% 91.66%, 21.45% 90.11%,
+    21.44% 88.47%, 21.75% 86.75%, 22.33% 85.50%, 23.04% 84.26%, 23.85% 83.02%, 24.71% 81.76%,
+    25.59% 80.46%, 26.44% 79.11%, 27.22% 77.68%, 27.89% 76.16%, 28.40% 74.54%, 28.71% 72.78%,
+    28.78% 70.89%, 28.57% 68.83%, 27.67% 64.14%, 26.46% 59.39%, 25.01% 54.58%, 23.38% 49.67%,
+    21.62% 44.66%, 19.81% 39.51%, 17.99% 34.23%, 16.23% 28.78%, 14.60% 23.14%, 13.15% 17.30%,
+    11.94% 11.24%, 11.04% 4.94%,
+    14.88% 14.31%, 15.41% 15.04%, 17.00% 15.75%, 19.59% 16.41%, 23.10% 17.02%, 27.43% 17.54%,
+    32.44% 17.96%, 37.99% 18.27%, 43.90% 18.46%, 50.00% 18.52%, 56.10% 18.46%, 62.01% 18.27%,
+    67.56% 17.96%, 72.57% 17.54%, 76.90% 17.02%, 80.41% 16.41%, 83.00% 15.75%, 84.59% 15.04%,
+    85.12% 14.31%, 84.31% 19.99%, 83.22% 25.45%, 81.91% 30.71%, 80.44% 35.80%, 78.86% 40.71%,
+    77.22% 45.48%, 75.58% 50.11%, 74.00% 54.63%, 72.53% 59.05%, 71.22% 63.39%, 70.13% 67.67%,
+    69.32% 71.90%, 69.13% 73.76%, 69.19% 75.47%, 69.47% 77.05%, 69.93% 78.51%, 70.53% 79.88%,
+    71.24% 81.17%, 72.00% 82.39%, 72.80% 83.56%, 73.58% 84.70%, 74.31% 85.81%, 74.95% 86.93%,
+    75.46% 88.06%, 75.75% 89.61%, 75.73% 91.09%, 75.43% 92.48%, 74.86% 93.78%, 74.02% 94.98%,
+    72.94% 96.05%, 71.61% 96.99%, 70.06% 97.79%, 68.30% 98.43%, 66.34% 98.90%, 64.18% 99.20%,
+    61.85% 99.30%, 38.15% 99.30%, 35.82% 99.20%, 33.66% 98.90%, 31.70% 98.43%, 29.94% 97.79%,
+    28.39% 96.99%, 27.06% 96.05%, 25.98% 94.98%, 25.14% 93.78%, 24.57% 92.48%, 24.27% 91.09%,
+    24.25% 89.61%, 24.54% 88.06%, 25.05% 86.93%, 25.69% 85.81%, 26.42% 84.70%, 27.20% 83.56%,
+    28.00% 82.39%, 28.76% 81.17%, 29.47% 79.88%, 30.07% 78.51%, 30.53% 77.05%, 30.81% 75.47%,
+    30.87% 73.76%, 30.68% 71.90%, 29.87% 67.67%, 28.78% 63.39%, 27.47% 59.05%, 26.00% 54.63%,
+    24.42% 50.11%, 22.78% 45.48%, 21.14% 40.71%, 19.56% 35.80%, 18.09% 30.71%, 16.78% 25.45%,
+    15.69% 19.99%, 14.88% 14.31%);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  display:grid; place-items:center; align-content:center; justify-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 100% at 50% -12%, #3b2513 0%, rgba(59,37,19,0) 55%),
+    radial-gradient(80% 70% at 88% 105%, rgba(124,62,22,.30), transparent 62%),
+    radial-gradient(70% 60% at 6% 100%, rgba(96,48,16,.24), transparent 64%),
+    linear-gradient(180deg, #170d06 0%, #0b0603 52%, #120a05 100%);
+  font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+}
+/* around the scene: warm light pools on a dim café wall + subtle vignette */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(9vmax 9vmax at 12% 20%, rgba(255,170,80,.11), transparent 70%),
+    radial-gradient(6vmax 6vmax at 85% 14%, rgba(255,150,60,.09), transparent 70%),
+    radial-gradient(11vmax 11vmax at 78% 82%, rgba(255,140,50,.08), transparent 70%),
+    radial-gradient(5vmax 5vmax at 22% 78%, rgba(255,180,90,.08), transparent 70%);
+  filter:blur(1.4vmax);
+  animation:room-glow 13s ease-in-out infinite alternate;
+}
+@keyframes room-glow{
+  from{opacity:.7; transform:translateY(0)}
+  to  {opacity:1;  transform:translateY(-1.4vmax)}
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:2;
+  background:radial-gradient(125% 125% at 50% 45%, transparent 58%, rgba(0,0,0,.45) 100%);
+}
+/* The scene now fills the ENTIRE viewport: wall + table run edge to edge.
+   Subjects live inside .stage — a fixed-ratio 45em×32em canvas centered in
+   the scene, sized to always fit (nothing ever crops). */
+.scene{
+  font-size:clamp(7px, min(2.18vw, 3.05vh), 40px);
+  position:fixed; inset:0; z-index:1;
+  overflow:hidden; isolation:isolate;
+}
+.stage{
+  position:absolute; left:50%; top:50%; z-index:3;  /* above dof-far & sweep */
+  width:var(--stage-w); height:var(--stage-h);
+  margin:calc(var(--stage-h) / -2) 0 0 calc(var(--stage-w) / -2);
+  transform:perspective(140em) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+/* the caption is OUT of flow (fixed) → it can never push the scene
+   off-center or crop it */
+.caption{
+  position:fixed; left:50%; bottom:1.2rem; z-index:20;
+  transform:translateX(-50%); white-space:nowrap;
+  font:italic 500 clamp(.7rem,1.2vw,.92rem)/1.4 Georgia,"Times New Roman",serif;
+  color:rgba(255,205,150,.42); letter-spacing:.18em;
+  text-shadow:0 2px 12px rgba(0,0,0,.8); pointer-events:none;
+}
+
+/* ==========================================================================
+   1) BACKDROP — out-of-focus dim café
+   ========================================================================== */
+/* Full-bleed layers share the stage's horizon line: stage top = 50% − 16em,
+   horizon at stage-local 12em ⇒ global 50% − 4em. */
+.backdrop{
+  position:absolute; left:0; right:0; top:0; height:calc(50% - 3.4em);
+  background:
+    radial-gradient(90% 120% at 26% 4%, rgba(255,168,78,.22), transparent 64%),
+    radial-gradient(70% 90% at 84% 12%, rgba(255,140,50,.13), transparent 62%),
+    linear-gradient(180deg, var(--wall-1) 0%, #1d1207 46%, var(--wall-2) 88%, #3a2410 100%);
+}
+.bokeh{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(closest-side,
+    rgba(255,206,126,.6), rgba(255,158,64,.22) 52%, rgba(255,130,40,.06) 74%, transparent 84%);
+  filter:blur(.42em);
+}
+.b1{width:5.6em;height:5.6em;left:6%;top:1.2em;opacity:.58}
+.b2{width:2.9em;height:2.9em;left:16%;top:5.2em;opacity:.4}
+.b3{width:7.4em;height:7.4em;right:5%;top:.2em;opacity:.32}
+.b4{width:2.1em;height:2.1em;right:20%;top:5.8em;opacity:.48}
+.b5{width:3.6em;height:3.6em;right:33%;top:2.2em;opacity:.24}
+.b6{width:1.5em;height:1.5em;left:38%;top:7.4em;opacity:.32}
+.b7{width:4.4em;height:4.4em;left:52%;top:1em;opacity:.26;animation-duration:12.5s;animation-delay:-8s}
+.b8{width:2.4em;height:2.4em;left:66%;top:6.2em;opacity:.36;animation-duration:9.5s;animation-delay:-4s}
+
+/* ==========================================================================
+   2) WOODEN TABLE
+   ========================================================================== */
+.table{
+  position:absolute; left:0; right:0; top:calc(50% - 4em); bottom:0;
+  background:
+    radial-gradient(64% 74% at 30% 2%, rgba(255,206,138,.34), transparent 66%),
+    repeating-linear-gradient(.6deg,  rgba(0,0,0,.13) 0 .045em, rgba(0,0,0,0) .045em .34em),
+    repeating-linear-gradient(-.45deg,rgba(255,226,182,.06) 0 .035em, rgba(255,255,255,0) .035em .49em),
+    repeating-linear-gradient(1.3deg, rgba(0,0,0,.08) 0 .09em,  rgba(0,0,0,0) .09em 1.05em),
+    repeating-linear-gradient(-1.1deg,rgba(255,212,164,.045) 0 .07em, rgba(255,255,255,0) .07em 1.63em),
+    repeating-linear-gradient(.25deg, rgba(0,0,0,.05) 0 .16em,  rgba(0,0,0,0) .16em 2.9em),
+    linear-gradient(180deg,
+      rgba(0,0,0,0) 2.6%, rgba(0,0,0,.44) 3.3%, rgba(255,222,172,.08) 3.9%, rgba(0,0,0,0) 4.6%,
+      rgba(0,0,0,0) 7.9%, rgba(0,0,0,.44) 8.7%, rgba(255,222,172,.08) 9.4%, rgba(0,0,0,0) 10.2%,
+      rgba(0,0,0,0) 14.8%, rgba(0,0,0,.45) 15.7%, rgba(255,222,172,.08) 16.5%, rgba(0,0,0,0) 17.4%,
+      rgba(0,0,0,0) 23.6%, rgba(0,0,0,.46) 24.6%, rgba(255,222,172,.09) 25.5%, rgba(0,0,0,0) 26.5%,
+      rgba(0,0,0,0) 34.9%, rgba(0,0,0,.47) 36.0%, rgba(255,222,172,.09) 37.0%, rgba(0,0,0,0) 38.2%,
+      rgba(0,0,0,0) 49.3%, rgba(0,0,0,.48) 50.5%, rgba(255,222,172,.10) 51.7%, rgba(0,0,0,0) 53.0%,
+      rgba(0,0,0,0) 67.1%, rgba(0,0,0,.50) 68.5%, rgba(255,222,172,.10) 69.8%, rgba(0,0,0,0) 71.3%,
+      rgba(0,0,0,0) 88.4%, rgba(0,0,0,.52) 89.9%, rgba(255,222,172,.11) 91.3%, rgba(0,0,0,0) 92.9%),
+    linear-gradient(180deg, #9a663b 0%, var(--wood-1) 8%, var(--wood-2) 40%, var(--wood-3) 74%, var(--wood-4) 100%);
+}
+.table::before{
+  content:""; position:absolute; inset:0; mix-blend-mode:multiply;
+  background:
+    radial-gradient(3.1em 1.05em at 80% 18%, rgba(52,23,7,.6), transparent 70%),
+    radial-gradient(1.25em .4em  at 80% 18%, rgba(24,10,3,.6), transparent 70%),
+    radial-gradient(4em 1.3em    at 11% 57%, rgba(50,22,7,.46), transparent 72%),
+    radial-gradient(1.6em .48em  at 11% 57%, rgba(22,9,3,.48), transparent 70%),
+    radial-gradient(2.4em .8em   at 62% 88%, rgba(46,20,6,.34), transparent 72%);
+}
+/* micro pores — very faint */
+.table::after{
+  content:""; position:absolute; inset:0; opacity:.2; mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,235,205,.55) .45px, transparent .55px),
+    radial-gradient(rgba(0,0,0,.55) .4px, transparent .5px);
+  background-size:11px 5px, 17px 8px;
+  background-position:0 0, 4px 2px;
+}
+.horizon{
+  position:absolute; left:0; right:0; top:calc(50% - 4em); height:2.2em;
+  background:linear-gradient(180deg, rgba(10,5,1,.9), rgba(10,5,1,0));
+  pointer-events:none;
+}
+
+/* Depth of field: only the BACKGROUND blurs; the subject stays sharp. */
+.dof-far{
+  position:absolute; left:0; right:0; top:0; height:calc(50% - 1.5em); z-index:1;
+  -webkit-backdrop-filter:blur(.26em); backdrop-filter:blur(.26em);
+  -webkit-mask:linear-gradient(0deg, transparent 0%, #000 64%);
+          mask:linear-gradient(0deg, transparent 0%, #000 64%);
+  pointer-events:none;
+}
+
+/* ==========================================================================
+   3) SIMIT
+   ========================================================================== */
+.simit-cast{
+  position:absolute; left:34.8em; top:24.6em; z-index:2;
+  width:15.6em; height:2.7em; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(5,2,0,.95), rgba(5,2,0,.46) 44%, transparent 78%);
+  filter:blur(.35em);
+}
+.simit-cast::after{
+  content:""; position:absolute; left:44%; top:46%;
+  width:4.2em; height:.8em; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(2,0,0,.9), rgba(2,0,0,.36) 54%, transparent 80%);
+  filter:blur(.12em);
+}
+/* simit LYING on the table: scaleY foreshortening + visible front crust */
+.simit-wrap{
+  position:absolute; left:34.6em; top:20.7em; z-index:3;
+  width:14.4em; height:14.4em;
+  transform:translate(-50%,-50%) rotate(-5deg) scaleY(.54);
+  filter:blur(.012em);
+}
+/* visible front wall: VERTICAL crust gradient (baked on top, shaded low)
+   + twist bands continuing down the side → the bread reads as thick */
+.simit-side{
+  position:absolute; inset:0; border-radius:48.5% 51.5% 53% 47% / 52% 47.5% 52.5% 48%;
+  transform:translateY(1.6em);
+  background:linear-gradient(180deg,
+    #c07730 0%, #9a5517 30%, #6d3509 58%, #47200a 80%, #2b1204 100%);
+  /* ring ∩ bottom-half WITHOUT mask-composite — the ring via mask,
+     the bottom half via clip-path (identical result in every engine) */
+  -webkit-mask:radial-gradient(closest-side, #0000 0 31%, #000 33% 100%);
+          mask:radial-gradient(closest-side, #0000 0 31%, #000 33% 100%);
+  clip-path:inset(43% -8% -20% -8%);
+  filter:blur(.015em);
+}
+.simit-side::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; opacity:.45;
+  background:repeating-conic-gradient(from 8deg,
+    rgba(255,220,160,.18) 0deg 6deg, rgba(40,14,0,.26) 10deg 20deg);
+  filter:blur(.06em);
+}
+/* FAR inner wall seen through the hole: dark crescent melting to center */
+.simit-hole{
+  position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:
+    radial-gradient(58% 46% at 50% 38%, rgba(38,16,3,.92), rgba(38,16,3,.5) 52%, transparent 74%),
+    radial-gradient(46% 28% at 50% 64%, rgba(126,70,26,.32), transparent 70%);
+  -webkit-mask:radial-gradient(closest-side, #000 0 32.5%, #0000 34%);
+          mask:radial-gradient(closest-side, #000 0 32.5%, #0000 34%);
+}
+.simit{
+  position:absolute; inset:0;
+  border-radius:48.5% 51.5% 53% 47% / 52% 47.5% 52.5% 48%;
+  background:
+    radial-gradient(4.4em 4.4em at 31% 24%, rgba(255,240,205,.3), transparent 60%),
+    radial-gradient(closest-side,
+      var(--dough-4) 34%, var(--dough-3) 38%, var(--dough-2) 46%,
+      var(--dough-1) 55%, var(--dough-hi) 64%, var(--dough-1) 75%,
+      var(--dough-2) 84%, var(--dough-3) 92%, var(--dough-4) 100%);
+  -webkit-mask:radial-gradient(closest-side, #0000 0 34%, #000 35.4% 100%);
+          mask:radial-gradient(closest-side, #0000 0 34%, #000 35.4% 100%);
+  filter:drop-shadow(.15em .28em .18em rgba(22,8,0,.6));
+}
+/* irregular oven browning — breaks the twist's radial regularity */
+.simit::before{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:
+    radial-gradient(3.3em 2.4em at 19% 27%, rgba(255,233,183,.44), transparent 64%),
+    radial-gradient(2.7em 2.1em at 70% 15%, rgba(92,38,3,.54), transparent 66%),
+    radial-gradient(3.6em 2.6em at 85% 65%, rgba(255,224,166,.38), transparent 68%),
+    radial-gradient(2.4em 1.8em at 43% 87%, rgba(76,29,1,.56), transparent 64%),
+    radial-gradient(2.1em 1.7em at 11% 63%, rgba(255,218,152,.34), transparent 64%),
+    radial-gradient(1.9em 1.5em at 57% 8%,  rgba(70,25,0,.44), transparent 66%),
+    radial-gradient(2.6em 1.9em at 29% 73%, rgba(84,33,2,.38), transparent 66%),
+    radial-gradient(1.7em 1.3em at 93% 36%, rgba(255,228,176,.3), transparent 64%),
+    radial-gradient(1.5em 1.2em at 66% 47%, rgba(66,23,0,.3), transparent 66%),
+    radial-gradient(1.3em 1.1em at 24% 46%, rgba(255,222,166,.24), transparent 66%);
+  filter:blur(.1em);
+}
+.simit::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:
+    /* directional light: hits top-left, shades bottom-right */
+    linear-gradient(168deg, rgba(255,236,196,.13) 6%, transparent 38%, rgba(26,9,0,.3) 90%),
+    radial-gradient(4.2em 2.4em at 50% 103%, rgba(6,2,0,.8), transparent 72%),
+    radial-gradient(closest-side, rgba(0,0,0,.72) 34%, rgba(0,0,0,.2) 42%, transparent 52%),
+    radial-gradient(closest-side, transparent 84%, rgba(34,13,0,.7) 100%);
+}
+
+/* twist: 7 conic strips, phase advancing with radius → slanted ridges.
+   Crests are wide and soft, grooves narrow and crisp. */
+.tw{
+  position:absolute; inset:0; border-radius:inherit;
+  background:repeating-conic-gradient(from var(--p),
+    rgba(255,240,200,.36)  0deg   5.5deg,   /* lit crest of the strand */
+    rgba(255,240,200,.13)  5.5deg 9deg,
+    rgba(40,14,0,.05)      9deg   11.5deg,
+    rgba(40,14,0,.34)     12.5deg 16.5deg,  /* groove between strands */
+    rgba(40,14,0,.08)     18deg   20deg);
+  -webkit-mask:radial-gradient(closest-side, #0000 0 var(--r0), #000 var(--r1) var(--r2), #0000 var(--r3));
+          mask:radial-gradient(closest-side, #0000 0 var(--r0), #000 var(--r1) var(--r2), #0000 var(--r3));
+  filter:blur(.05em);
+}
+
+/* crust bubbles */
+.crust{position:absolute; inset:0; border-radius:inherit; pointer-events:none}
+.crust::before{
+  content:""; position:absolute; left:0; top:0; width:.55em; height:.42em;
+  border-radius:50%; background:transparent; filter:blur(.035em);
+  box-shadow:
+      11.85em 8.16em 0 0 rgba(255,232,178,.32), 9.24em 1.44em 0 0 rgba(255,232,178,.32),
+      2.94em 7.53em 0 0 rgba(255,232,178,.32), 8.15em 11.24em 0 0 rgba(255,232,178,.32),
+      2.25em 4.41em 0 0 rgba(255,232,178,.32), 6.06em 11.59em 0 0 rgba(255,232,178,.32),
+      1.75em 5.86em 0 0 rgba(255,232,178,.32), 9.44em 11.17em 0 0 rgba(255,232,178,.32),
+      2.67em 8.12em 0 0 rgba(255,232,178,.32), 7.73em 11.73em 0 0 rgba(255,232,178,.32),
+      11.09em 5.87em 0 0 rgba(255,232,178,.32), 4.93em 2.66em 0 0 rgba(255,232,178,.32),
+      3.55em 3.62em 0 0 rgba(255,232,178,.32), 10.32em 4.98em 0 0 rgba(255,232,178,.32),
+      2.92em 9.24em 0 0 rgba(255,232,178,.32), 5.37em 11.07em 0 0 rgba(255,232,178,.32),
+      10.33em 8.53em 0 0 rgba(255,232,178,.32), 10.97em 4.94em 0 0 rgba(255,232,178,.32),
+      9.74em 9.03em 0 0 rgba(255,232,178,.32), 6.68em 11.44em 0 0 rgba(255,232,178,.32),
+      2.56em 3.51em 0 0 rgba(255,232,178,.32), 11.04em 9.31em 0 0 rgba(255,232,178,.32),
+      7.06em 11.93em 0 0 rgba(255,232,178,.32), 7.71em 10.68em 0 0 rgba(255,232,178,.32),
+      6.43em 2.45em 0 0 rgba(255,232,178,.32), 6.98em 1.96em 0 0 rgba(255,232,178,.32),
+      1.84em 6.45em 0 0 rgba(255,232,178,.32), 2.77em 10.64em 0 0 rgba(255,232,178,.32),
+      4.04em 11.42em 0 0 rgba(255,232,178,.32), 5.96em 2.18em 0 0 rgba(255,232,178,.32),
+      6.95em 2.46em 0 0 rgba(255,232,178,.32), 11.75em 7.25em 0 0 rgba(255,232,178,.32),
+      3.44em 2.98em 0 0 rgba(255,232,178,.32), 4.08em 2.15em 0 0 rgba(255,232,178,.32),
+      1.13em 6.93em 0 0 rgba(255,232,178,.32), 10.16em 9.81em 0 0 rgba(255,232,178,.32),
+      9.92em 10.51em 0 0 rgba(255,232,178,.32), 11.15em 3.98em 0 0 rgba(255,232,178,.32),
+      9.44em 3.19em 0 0 rgba(255,232,178,.32), 10.8em 7.9em 0 0 rgba(255,232,178,.32),
+      10.55em 3.53em 0 0 rgba(255,232,178,.32), 5.87em 10.62em 0 0 rgba(255,232,178,.32),
+      10.76em 4.42em 0 0 rgba(255,232,178,.32), 2.39em 8.7em 0 0 rgba(255,232,178,.32),
+      7.47em 2.22em 0 0 rgba(255,232,178,.32), 9.66em 9.9em 0 0 rgba(255,232,178,.32),
+      5.09em 1.71em 0 0 rgba(255,232,178,.32), 8.1em 2.42em 0 0 rgba(255,232,178,.32),
+      11.41em 7.68em 0 0 rgba(255,232,178,.32), 3.48em 10.26em 0 0 rgba(255,232,178,.32),
+      4.76em 3.27em 0 0 rgba(255,232,178,.32), 11.38em 2.71em 0 0 rgba(255,232,178,.32),
+      11.27em 6.99em 0 0 rgba(255,232,178,.32), 4.29em 9.53em 0 0 rgba(255,232,178,.32),
+      4.78em 11.51em 0 0 rgba(255,232,178,.32), 2.77em 4em 0 0 rgba(255,232,178,.32),
+      3.06em 4.71em 0 0 rgba(255,232,178,.32), 6.4em 1.79em 0 0 rgba(255,232,178,.32);
+}
+.crust::after{
+  content:""; position:absolute; left:0; top:0; width:.5em; height:.38em;
+  border-radius:50%; background:transparent; filter:blur(.05em);
+  box-shadow:
+      11.96em 8.3em 0 0 rgba(58,22,0,.34), 9.35em 1.58em 0 0 rgba(58,22,0,.34),
+      3.04em 7.67em 0 0 rgba(58,22,0,.34), 8.25em 11.38em 0 0 rgba(58,22,0,.34),
+      2.36em 4.55em 0 0 rgba(58,22,0,.34), 6.17em 11.73em 0 0 rgba(58,22,0,.34),
+      1.85em 6em 0 0 rgba(58,22,0,.34), 9.54em 11.31em 0 0 rgba(58,22,0,.34),
+      2.77em 8.26em 0 0 rgba(58,22,0,.34), 7.83em 11.87em 0 0 rgba(58,22,0,.34),
+      11.19em 6.01em 0 0 rgba(58,22,0,.34), 5.04em 2.8em 0 0 rgba(58,22,0,.34),
+      3.66em 3.76em 0 0 rgba(58,22,0,.34), 10.43em 5.12em 0 0 rgba(58,22,0,.34),
+      3.02em 9.38em 0 0 rgba(58,22,0,.34), 5.47em 11.21em 0 0 rgba(58,22,0,.34),
+      10.44em 8.67em 0 0 rgba(58,22,0,.34), 11.08em 5.08em 0 0 rgba(58,22,0,.34),
+      9.84em 9.17em 0 0 rgba(58,22,0,.34), 6.79em 11.58em 0 0 rgba(58,22,0,.34),
+      2.67em 3.65em 0 0 rgba(58,22,0,.34), 11.14em 9.45em 0 0 rgba(58,22,0,.34),
+      7.16em 12.07em 0 0 rgba(58,22,0,.34), 7.82em 10.82em 0 0 rgba(58,22,0,.34),
+      6.53em 2.59em 0 0 rgba(58,22,0,.34), 7.09em 2.1em 0 0 rgba(58,22,0,.34),
+      1.95em 6.59em 0 0 rgba(58,22,0,.34), 2.87em 10.78em 0 0 rgba(58,22,0,.34),
+      4.15em 11.56em 0 0 rgba(58,22,0,.34), 6.07em 2.32em 0 0 rgba(58,22,0,.34),
+      7.05em 2.6em 0 0 rgba(58,22,0,.34), 11.85em 7.39em 0 0 rgba(58,22,0,.34),
+      3.54em 3.12em 0 0 rgba(58,22,0,.34), 4.19em 2.29em 0 0 rgba(58,22,0,.34),
+      1.23em 7.07em 0 0 rgba(58,22,0,.34), 10.27em 9.95em 0 0 rgba(58,22,0,.34),
+      10.03em 10.65em 0 0 rgba(58,22,0,.34), 11.26em 4.12em 0 0 rgba(58,22,0,.34),
+      9.54em 3.33em 0 0 rgba(58,22,0,.34), 10.9em 8.04em 0 0 rgba(58,22,0,.34),
+      10.65em 3.67em 0 0 rgba(58,22,0,.34), 5.98em 10.76em 0 0 rgba(58,22,0,.34),
+      10.87em 4.56em 0 0 rgba(58,22,0,.34), 2.5em 8.84em 0 0 rgba(58,22,0,.34),
+      7.58em 2.36em 0 0 rgba(58,22,0,.34), 9.76em 10.04em 0 0 rgba(58,22,0,.34),
+      5.19em 1.85em 0 0 rgba(58,22,0,.34), 8.21em 2.56em 0 0 rgba(58,22,0,.34),
+      11.52em 7.82em 0 0 rgba(58,22,0,.34), 3.58em 10.4em 0 0 rgba(58,22,0,.34),
+      4.87em 3.41em 0 0 rgba(58,22,0,.34), 11.48em 2.85em 0 0 rgba(58,22,0,.34),
+      11.38em 7.13em 0 0 rgba(58,22,0,.34), 4.39em 9.67em 0 0 rgba(58,22,0,.34),
+      4.89em 11.65em 0 0 rgba(58,22,0,.34), 2.87em 4.14em 0 0 rgba(58,22,0,.34),
+      3.16em 4.85em 0 0 rgba(58,22,0,.34), 6.51em 1.93em 0 0 rgba(58,22,0,.34);
+}
+/* micro texture of the dough */
+.pores{
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  opacity:.28; mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,240,210,.6) .45px, transparent .55px),
+    radial-gradient(rgba(0,0,0,.55) .4px, transparent .5px);
+  background-size:7px 5px, 11px 8px;
+  background-position:0 0, 3px 2px;
+  -webkit-mask:radial-gradient(closest-side, #0000 0 35%, #000 37% 100%);
+          mask:radial-gradient(closest-side, #0000 0 35%, #000 37% 100%);
+}
+
+/* SESAME — 3 pseudo-elements, 325 layered box-shadows */
+.seeds{position:absolute; inset:0; pointer-events:none}
+.seeds::before,.seeds::after,.seeds i{
+  content:""; position:absolute; left:0; top:0; border-radius:50%; background:transparent;
+  filter:drop-shadow(.04em .06em .01em rgba(44,17,0,.8));
+}
+.seeds::before{
+  width:.30em; height:.215em;
+  box-shadow:
+      8.86em 11.49em 0 0 var(--ses-1), 1.86em 6.02em 0 0 var(--ses-1),
+      2.24em 8.27em 0 0 var(--ses-1), 4.38em 4.22em 0 0 var(--ses-1),
+      2.52em 9.57em 0 0 var(--ses-1), 3.15em 8.43em 0 0 var(--ses-1),
+      4.64em 11.2em 0 0 var(--ses-1), 10.01em 2.98em 0 0 var(--ses-1),
+      9.58em 9.67em 0 0 var(--ses-1), 9.71em 11.27em 0 0 var(--ses-1),
+      11.17em 8.39em 0 0 var(--ses-1), 1.53em 5.99em 0 0 var(--ses-1),
+      10.07em 3.43em 0 0 var(--ses-1), 11.87em 5.81em 0 0 var(--ses-1),
+      3.06em 10.6em 0 0 var(--ses-1), 9.18em 12.09em 0 0 var(--ses-1),
+      1.51em 7.39em 0 0 var(--ses-1), 2.41em 7.88em 0 0 var(--ses-1),
+      10.55em 10.46em 0 0 var(--ses-1), 5.1em 2.29em 0 0 var(--ses-1),
+      9.8em 4.24em 0 0 var(--ses-1), 2.96em 9.95em 0 0 var(--ses-1),
+      4.16em 9.71em 0 0 var(--ses-1), 4.22em 3.13em 0 0 var(--ses-1),
+      8.43em 2.8em 0 0 var(--ses-1), 7.74em 11.35em 0 0 var(--ses-1),
+      9.09em 2.98em 0 0 var(--ses-1), 5.01em 2.01em 0 0 var(--ses-1),
+      10.09em 5.07em 0 0 var(--ses-1), 3.57em 2.72em 0 0 var(--ses-1),
+      9.99em 3.89em 0 0 var(--ses-1), 6.11em 11.32em 0 0 var(--ses-1),
+      7.48em 11.92em 0 0 var(--ses-1), 3.13em 11.14em 0 0 var(--ses-1),
+      8.97em 2.58em 0 0 var(--ses-1), 11.29em 5.22em 0 0 var(--ses-1),
+      10.81em 3.65em 0 0 var(--ses-1), 11.37em 3.05em 0 0 var(--ses-1),
+      9.06em 10.52em 0 0 var(--ses-1), 12.16em 6.14em 0 0 var(--ses-1),
+      10.09em 9.02em 0 0 var(--ses-1), 5.61em 11.29em 0 0 var(--ses-1),
+      4.35em 3.39em 0 0 var(--ses-1), 4.81em 11.78em 0 0 var(--ses-1),
+      9.71em 3.21em 0 0 var(--ses-1), 6.9em 12.1em 0 0 var(--ses-1),
+      3.67em 9.18em 0 0 var(--ses-1), 10.99em 7.94em 0 0 var(--ses-1),
+      10.37em 2.01em 0 0 var(--ses-1), 2.4em 6.07em 0 0 var(--ses-1),
+      8.82em 3.43em 0 0 var(--ses-1), 2.97em 9.7em 0 0 var(--ses-1),
+      4.6em 2.34em 0 0 var(--ses-1), 8.86em 11.2em 0 0 var(--ses-1),
+      6.53em 2.04em 0 0 var(--ses-1), 2.38em 5.54em 0 0 var(--ses-1),
+      4.18em 10.41em 0 0 var(--ses-1), 3.14em 8.94em 0 0 var(--ses-1),
+      5.5em 2.58em 0 0 var(--ses-1), 9.59em 3.71em 0 0 var(--ses-1),
+      10.97em 5.5em 0 0 var(--ses-1), 7.49em 1.64em 0 0 var(--ses-1),
+      12.68em 7.53em 0 0 var(--ses-1), 10.99em 5.76em 0 0 var(--ses-1),
+      5.2em 11.94em 0 0 var(--ses-1), 0.89em 8.63em 0 0 var(--ses-1),
+      10.32em 10.57em 0 0 var(--ses-1), 10.99em 7.44em 0 0 var(--ses-1),
+      8.6em 4.11em 0 0 var(--ses-1), 2.76em 4.96em 0 0 var(--ses-1),
+      9.15em 3.36em 0 0 var(--ses-1), 11.68em 4.36em 0 0 var(--ses-1),
+      3.02em 3.82em 0 0 var(--ses-1), 5.58em 3.33em 0 0 var(--ses-1),
+      11.24em 4.76em 0 0 var(--ses-1), 11.68em 6.84em 0 0 var(--ses-1),
+      10.76em 9.77em 0 0 var(--ses-1), 10.42em 11.79em 0 0 var(--ses-1),
+      9.76em 11.03em 0 0 var(--ses-1), 2.28em 9.3em 0 0 var(--ses-1),
+      4.21em 2.81em 0 0 var(--ses-1), 2.42em 8.9em 0 0 var(--ses-1),
+      8.81em 3.04em 0 0 var(--ses-1), 11.79em 4.67em 0 0 var(--ses-1),
+      11.58em 7.45em 0 0 var(--ses-1), 10.6em 5.4em 0 0 var(--ses-1),
+      6.15em 11.05em 0 0 var(--ses-1), 2.7em 6.37em 0 0 var(--ses-1),
+      9.02em 3.73em 0 0 var(--ses-1), 10.51em 9.59em 0 0 var(--ses-1),
+      11.34em 6.16em 0 0 var(--ses-1), 5.24em 3.06em 0 0 var(--ses-1),
+      8.34em 11.15em 0 0 var(--ses-1), 6em 3.53em 0 0 var(--ses-1),
+      11.05em 9.05em 0 0 var(--ses-1), 3.49em 3.42em 0 0 var(--ses-1),
+      2.19em 9.81em 0 0 var(--ses-1), 7.61em 1.88em 0 0 var(--ses-1),
+      11.34em 4.43em 0 0 var(--ses-1), 4.25em 2.27em 0 0 var(--ses-1),
+      1.64em 7.19em 0 0 var(--ses-1), 2.62em 6.93em 0 0 var(--ses-1),
+      2.23em 7.27em 0 0 var(--ses-1), 8.81em 10.38em 0 0 var(--ses-1),
+      7.88em 11.05em 0 0 var(--ses-1), 6.28em 12.02em 0 0 var(--ses-1),
+      6.13em 11.76em 0 0 var(--ses-1), 2.08em 5.39em 0 0 var(--ses-1),
+      13.05em 5.57em 0 0 var(--ses-1), 2.59em 9.95em 0 0 var(--ses-1),
+      4.36em 10.8em 0 0 var(--ses-1), 2.72em 3.14em 0 0 var(--ses-1),
+      2.16em 8.61em 0 0 var(--ses-1), 10.59em 9.07em 0 0 var(--ses-1),
+      2.21em 6.66em 0 0 var(--ses-1), 1.77em 6.42em 0 0 var(--ses-1),
+      6.77em 1.36em 0 0 var(--ses-1), 2.81em 4.41em 0 0 var(--ses-1),
+      2.8em 7.2em 0 0 var(--ses-1), 12.14em 5.47em 0 0 var(--ses-1),
+      11.14em 4.03em 0 0 var(--ses-1), 5.92em 12.07em 0 0 var(--ses-1),
+      2.97em 4.22em 0 0 var(--ses-1), 8.33em 10.81em 0 0 var(--ses-1),
+      3.9em 4.65em 0 0 var(--ses-1), 11.93em 6.33em 0 0 var(--ses-1),
+      3.43em 10.67em 0 0 var(--ses-1), 7.07em 11.66em 0 0 var(--ses-1),
+      7.43em 1.22em 0 0 var(--ses-1), 3.37em 11.03em 0 0 var(--ses-1),
+      10.19em 8.79em 0 0 var(--ses-1), 12.22em 7.4em 0 0 var(--ses-1),
+      4.58em 9.17em 0 0 var(--ses-1), 9.96em 11.59em 0 0 var(--ses-1),
+      9.02em 9.53em 0 0 var(--ses-1), 3.2em 9.39em 0 0 var(--ses-1),
+      10.91em 9.26em 0 0 var(--ses-1), 9.96em 10.4em 0 0 var(--ses-1),
+      10.52em 4.2em 0 0 var(--ses-1), 8.02em 12.77em 0 0 var(--ses-1),
+      3.75em 11.11em 0 0 var(--ses-1), 9.65em 10.66em 0 0 var(--ses-1),
+      8.73em 12.02em 0 0 var(--ses-1), 10.01em 9.29em 0 0 var(--ses-1),
+      4.12em 4.18em 0 0 var(--ses-1), 8.4em 12.23em 0 0 var(--ses-1),
+      3.37em 5.57em 0 0 var(--ses-1), 6.69em 2.53em 0 0 var(--ses-1),
+      11.15em 9.71em 0 0 var(--ses-1), 7.68em 10.52em 0 0 var(--ses-1),
+      12.09em 8.08em 0 0 var(--ses-1), 3.05em 2.7em 0 0 var(--ses-1),
+      3.58em 5.44em 0 0 var(--ses-1), 8.04em 12.47em 0 0 var(--ses-1),
+      4.26em 3.87em 0 0 var(--ses-1), 3.89em 2.43em 0 0 var(--ses-1),
+      8.71em 2.3em 0 0 var(--ses-1), 9.79em 2.21em 0 0 var(--ses-1),
+      5.71em 2.76em 0 0 var(--ses-1), 2.76em 8.09em 0 0 var(--ses-1),
+      5.84em 2.1em 0 0 var(--ses-1), 10.46em 3.41em 0 0 var(--ses-1),
+      10.65em 6.23em 0 0 var(--ses-1), 11.01em 4.47em 0 0 var(--ses-1),
+      9.56em 9.99em 0 0 var(--ses-1), 7.95em 2.07em 0 0 var(--ses-1),
+      11.91em 9.61em 0 0 var(--ses-1), 8.44em 9.58em 0 0 var(--ses-1),
+      11.1em 7em 0 0 var(--ses-1), 8.26em 2.01em 0 0 var(--ses-1);
+}
+.seeds::after{
+  width:.215em; height:.30em;
+  box-shadow:
+      8.28em 11.7em 0 0 var(--ses-2), 12.38em 6.32em 0 0 var(--ses-2),
+      11.74em 5.65em 0 0 var(--ses-2), 10.46em 10.98em 0 0 var(--ses-2),
+      10.05em 11.09em 0 0 var(--ses-2), 10.51em 10.73em 0 0 var(--ses-2),
+      2.83em 5.74em 0 0 var(--ses-2), 3.37em 4.02em 0 0 var(--ses-2),
+      10.25em 3.01em 0 0 var(--ses-2), 2.29em 10.1em 0 0 var(--ses-2),
+      5.33em 1.53em 0 0 var(--ses-2), 7.53em 0.9em 0 0 var(--ses-2),
+      9.04em 1.89em 0 0 var(--ses-2), 11.07em 3.27em 0 0 var(--ses-2),
+      11.3em 7.71em 0 0 var(--ses-2), 6.54em 12.54em 0 0 var(--ses-2),
+      3.42em 8.86em 0 0 var(--ses-2), 0.89em 6.75em 0 0 var(--ses-2),
+      4.73em 11.93em 0 0 var(--ses-2), 11.79em 5.97em 0 0 var(--ses-2),
+      1.67em 4.89em 0 0 var(--ses-2), 2.89em 2.17em 0 0 var(--ses-2),
+      3.58em 4.21em 0 0 var(--ses-2), 4.82em 10.17em 0 0 var(--ses-2),
+      3.29em 3.32em 0 0 var(--ses-2), 7.15em 12.55em 0 0 var(--ses-2),
+      8.69em 10.62em 0 0 var(--ses-2), 4.13em 3.56em 0 0 var(--ses-2),
+      12.52em 7.01em 0 0 var(--ses-2), 2.58em 5.14em 0 0 var(--ses-2),
+      4.69em 10.76em 0 0 var(--ses-2), 4.59em 2.97em 0 0 var(--ses-2),
+      9.29em 10.34em 0 0 var(--ses-2), 3.18em 7.9em 0 0 var(--ses-2),
+      1.79em 4.41em 0 0 var(--ses-2), 7.32em 2.13em 0 0 var(--ses-2),
+      11.9em 7.79em 0 0 var(--ses-2), 3.82em 10.16em 0 0 var(--ses-2),
+      6.46em 2.35em 0 0 var(--ses-2), 10.43em 9.37em 0 0 var(--ses-2),
+      5.64em 1.57em 0 0 var(--ses-2), 1.77em 5.17em 0 0 var(--ses-2),
+      3.68em 9.69em 0 0 var(--ses-2), 7.85em 2.31em 0 0 var(--ses-2),
+      9.33em 10.82em 0 0 var(--ses-2), 5.83em 10.69em 0 0 var(--ses-2),
+      2.44em 10.5em 0 0 var(--ses-2), 10.27em 4.53em 0 0 var(--ses-2),
+      2.63em 8.21em 0 0 var(--ses-2), 7.87em 12.26em 0 0 var(--ses-2),
+      1.96em 7.13em 0 0 var(--ses-2), 2.17em 3.73em 0 0 var(--ses-2),
+      2.27em 4.23em 0 0 var(--ses-2), 1.63em 7.63em 0 0 var(--ses-2),
+      7.87em 0.99em 0 0 var(--ses-2), 7.3em 1.85em 0 0 var(--ses-2),
+      6.44em 10.84em 0 0 var(--ses-2), 1.9em 7.71em 0 0 var(--ses-2),
+      1.24em 6.94em 0 0 var(--ses-2), 12.19em 6.56em 0 0 var(--ses-2),
+      3.84em 10.4em 0 0 var(--ses-2), 9.21em 11.7em 0 0 var(--ses-2),
+      7.26em 11.98em 0 0 var(--ses-2), 5.22em 3.78em 0 0 var(--ses-2),
+      9.21em 2.26em 0 0 var(--ses-2), 4em 11.41em 0 0 var(--ses-2),
+      7.77em 10.19em 0 0 var(--ses-2), 10.88em 11.02em 0 0 var(--ses-2),
+      12.44em 5.86em 0 0 var(--ses-2), 7.42em 1.39em 0 0 var(--ses-2),
+      10.02em 10.64em 0 0 var(--ses-2), 10.97em 3.04em 0 0 var(--ses-2),
+      5.29em 2.06em 0 0 var(--ses-2), 7.62em 2.46em 0 0 var(--ses-2),
+      3em 9.1em 0 0 var(--ses-2), 3.87em 8.87em 0 0 var(--ses-2),
+      8.16em 1.76em 0 0 var(--ses-2), 5.34em 11.08em 0 0 var(--ses-2),
+      11.48em 8.95em 0 0 var(--ses-2), 7.05em 11.17em 0 0 var(--ses-2),
+      7.89em 1.45em 0 0 var(--ses-2), 12.06em 4.12em 0 0 var(--ses-2),
+      9.78em 1.77em 0 0 var(--ses-2), 6.87em 2.11em 0 0 var(--ses-2),
+      5.4em 12.13em 0 0 var(--ses-2), 6.49em 1.4em 0 0 var(--ses-2),
+      3.98em 3.88em 0 0 var(--ses-2), 5.02em 10.87em 0 0 var(--ses-2),
+      1.73em 6.79em 0 0 var(--ses-2), 2.8em 8.84em 0 0 var(--ses-2),
+      10.37em 3.64em 0 0 var(--ses-2), 12.15em 4.66em 0 0 var(--ses-2),
+      1.98em 9.34em 0 0 var(--ses-2), 6.32em 2.72em 0 0 var(--ses-2),
+      9.36em 2.98em 0 0 var(--ses-2);
+}
+.seeds i{
+  display:block; width:.26em; height:.2em;
+  box-shadow:
+      11.66em 9.25em 0 0 var(--ses-3), 1.69em 8.28em 0 0 var(--ses-3),
+      4.39em 2.63em 0 0 var(--ses-3), 10.88em 6.04em 0 0 var(--ses-3),
+      2.73em 3.66em 0 0 var(--ses-3), 12.13em 9.25em 0 0 var(--ses-3),
+      4.89em 10.55em 0 0 var(--ses-3), 8.87em 10.85em 0 0 var(--ses-3),
+      8.75em 1.5em 0 0 var(--ses-3), 9.26em 11.46em 0 0 var(--ses-3),
+      7.98em 10.59em 0 0 var(--ses-3), 2.42em 3.6em 0 0 var(--ses-3),
+      5.74em 11.69em 0 0 var(--ses-3), 4.7em 11.45em 0 0 var(--ses-3),
+      9.39em 9.87em 0 0 var(--ses-3), 4.36em 11.01em 0 0 var(--ses-3),
+      1.06em 6.13em 0 0 var(--ses-3), 10.94em 9.48em 0 0 var(--ses-3),
+      7.66em 12.47em 0 0 var(--ses-3), 10.55em 6.5em 0 0 var(--ses-3),
+      5.03em 2.88em 0 0 var(--ses-3), 2.06em 4.06em 0 0 var(--ses-3),
+      4.49em 9.67em 0 0 var(--ses-3), 3.96em 11.83em 0 0 var(--ses-3),
+      5.08em 11.17em 0 0 var(--ses-3), 3.13em 10.34em 0 0 var(--ses-3),
+      11.58em 6.29em 0 0 var(--ses-3), 5.42em 10.65em 0 0 var(--ses-3),
+      4.03em 2.95em 0 0 var(--ses-3), 10.5em 3.88em 0 0 var(--ses-3),
+      3.65em 3.12em 0 0 var(--ses-3), 5.03em 12.51em 0 0 var(--ses-3),
+      10.69em 8.16em 0 0 var(--ses-3), 2.12em 6.3em 0 0 var(--ses-3),
+      11.37em 3.83em 0 0 var(--ses-3), 8.43em 2.23em 0 0 var(--ses-3),
+      1.24em 8.23em 0 0 var(--ses-3), 4.84em 1.76em 0 0 var(--ses-3),
+      6.7em 12.13em 0 0 var(--ses-3), 2.93em 5.62em 0 0 var(--ses-3),
+      11.44em 8.03em 0 0 var(--ses-3), 1.51em 7.02em 0 0 var(--ses-3),
+      1.79em 5.55em 0 0 var(--ses-3), 2.45em 4.17em 0 0 var(--ses-3),
+      10.79em 7.88em 0 0 var(--ses-3), 9.09em 11.02em 0 0 var(--ses-3),
+      10.3em 2.76em 0 0 var(--ses-3), 10.31em 11.64em 0 0 var(--ses-3),
+      6em 2.85em 0 0 var(--ses-3), 10.78em 4.17em 0 0 var(--ses-3),
+      2.15em 4.57em 0 0 var(--ses-3), 5.03em 11.59em 0 0 var(--ses-3),
+      11.44em 4.95em 0 0 var(--ses-3), 9.25em 3.59em 0 0 var(--ses-3),
+      3.98em 10.95em 0 0 var(--ses-3), 8.63em 10.11em 0 0 var(--ses-3),
+      9.53em 11.74em 0 0 var(--ses-3), 8.83em 11.74em 0 0 var(--ses-3),
+      3.38em 3.19em 0 0 var(--ses-3), 2.87em 9.47em 0 0 var(--ses-3);
+}
+
+/* ==========================================================================
+   4) SAUCER
+   ========================================================================== */
+.saucer{
+  position:absolute; left:16.5em; top:25.4em; z-index:4;
+  width:21em; height:21em;
+  transform:translate(-50%,-50%) scaleY(.32);
+}
+.saucer > *{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%}
+.saucer__shadow{
+  width:22.8em; height:22.8em; margin-top:1.1em;
+  background:radial-gradient(closest-side, rgba(10,4,0,.88) 58%, rgba(10,4,0,.34) 80%, transparent 94%);
+  filter:blur(.9em);
+}
+.saucer__edge{
+  width:21.1em; height:21.1em; margin-top:.5em;
+  background:radial-gradient(closest-side, #6d5b44 66%, #453626 88%, #241a10 100%);
+}
+/* soft scalloped edge: 54 circles placed on a ring near the band */
+.saucer__scallops{
+  width:2.6em; height:2.6em; left:0; top:0; transform:none; background:transparent;
+  box-shadow:
+      18.25em 9.2em 0 0 var(--red), 18.19em 10.25em 0 0 var(--red),
+      18.01em 11.29em 0 0 var(--red), 17.7em 12.3em 0 0 var(--red),
+      17.29em 13.26em 0 0 var(--red), 16.76em 14.17em 0 0 var(--red),
+      16.13em 15.02em 0 0 var(--red), 15.41em 15.78em 0 0 var(--red),
+      14.6em 16.46em 0 0 var(--red), 13.73em 17.04em 0 0 var(--red),
+      12.78em 17.51em 0 0 var(--red), 11.8em 17.87em 0 0 var(--red),
+      10.77em 18.11em 0 0 var(--red), 9.73em 18.23em 0 0 var(--red),
+      8.67em 18.23em 0 0 var(--red), 7.63em 18.11em 0 0 var(--red),
+      6.6em 17.87em 0 0 var(--red), 5.62em 17.51em 0 0 var(--red),
+      4.68em 17.04em 0 0 var(--red), 3.8em 16.46em 0 0 var(--red),
+      2.99em 15.78em 0 0 var(--red), 2.27em 15.02em 0 0 var(--red),
+      1.64em 14.17em 0 0 var(--red), 1.11em 13.26em 0 0 var(--red),
+      0.7em 12.3em 0 0 var(--red), 0.39em 11.29em 0 0 var(--red),
+      0.21em 10.25em 0 0 var(--red), 0.15em 9.2em 0 0 var(--red),
+      0.21em 8.15em 0 0 var(--red), 0.39em 7.11em 0 0 var(--red),
+      0.7em 6.1em 0 0 var(--red), 1.11em 5.14em 0 0 var(--red),
+      1.64em 4.23em 0 0 var(--red), 2.27em 3.38em 0 0 var(--red),
+      2.99em 2.62em 0 0 var(--red), 3.8em 1.94em 0 0 var(--red),
+      4.67em 1.36em 0 0 var(--red), 5.62em 0.89em 0 0 var(--red),
+      6.6em 0.53em 0 0 var(--red), 7.63em 0.29em 0 0 var(--red),
+      8.67em 0.17em 0 0 var(--red), 9.73em 0.17em 0 0 var(--red),
+      10.77em 0.29em 0 0 var(--red), 11.8em 0.53em 0 0 var(--red),
+      12.78em 0.89em 0 0 var(--red), 13.73em 1.36em 0 0 var(--red),
+      14.6em 1.94em 0 0 var(--red), 15.41em 2.62em 0 0 var(--red),
+      16.13em 3.38em 0 0 var(--red), 16.76em 4.23em 0 0 var(--red),
+      17.29em 5.14em 0 0 var(--red), 17.7em 6.1em 0 0 var(--red),
+      18.01em 7.11em 0 0 var(--red), 18.19em 8.15em 0 0 var(--red);
+}
+.saucer__band{
+  width:20.2em; height:20.2em;
+  background:
+    radial-gradient(closest-side at 34% 24%, rgba(255,255,255,.32), transparent 52%),
+    radial-gradient(closest-side, #d7303a 70%, var(--red) 88%, var(--red-deep) 100%);
+}
+.saucer__body{
+  width:17.6em; height:17.6em;
+  background:
+    radial-gradient(closest-side at 33% 24%, rgba(255,255,255,.96), transparent 55%),
+    radial-gradient(closest-side, var(--porcelain) 0 48%, #faf4e9 68%, var(--porc-2) 86%, var(--porc-3) 100%);
+  box-shadow:inset 0 0 1.8em rgba(132,110,78,.34);
+}
+.saucer__pattern{width:21em; height:21em; background:none}
+.saucer__pattern::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:repeating-conic-gradient(from 2.6deg,
+    rgba(255,255,255,.88) 0deg 2.6deg, transparent 2.6deg 10deg);
+  -webkit-mask:radial-gradient(closest-side, #0000 0 85.5%, #000 87% 92.5%, #0000 94%);
+          mask:radial-gradient(closest-side, #0000 0 85.5%, #000 87% 92.5%, #0000 94%);
+}
+.saucer__pattern::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,
+    var(--red) 0deg 1.6deg, transparent 1.6deg 10deg);
+  -webkit-mask:radial-gradient(closest-side, #0000 0 72.5%, #000 74.5% 81%, #0000 83%);
+          mask:radial-gradient(closest-side, #0000 0 72.5%, #000 74.5% 81%, #0000 83%);
+  opacity:.84;
+}
+.saucer__glaze{
+  width:21em; height:21em; opacity:.14; mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,255,255,.7) .4px, transparent .5px),
+    radial-gradient(rgba(0,0,0,.4) .4px, transparent .5px);
+  background-size:9px 7px, 14px 10px; background-position:0 0, 3px 2px;
+  -webkit-mask:radial-gradient(closest-side, #000 0 92%, #0000 96%);
+          mask:radial-gradient(closest-side, #000 0 92%, #0000 96%);
+}
+.saucer__well{
+  width:9.8em; height:9.8em;
+  background:radial-gradient(closest-side, rgba(146,124,92,.14) 0 74%, rgba(112,92,64,.32) 92%, transparent 100%);
+  box-shadow:0 0 0 .09em var(--red), inset 0 0 .6em rgba(116,94,62,.34);
+}
+.saucer__caustic{
+  width:12.6em; height:12.6em;
+  background:radial-gradient(closest-side, rgba(255,150,34,.34) 0 40%, rgba(255,104,18,.15) 62%, transparent 80%);
+  filter:blur(.5em); mix-blend-mode:screen;
+}
+.saucer__caustic2{
+  width:6.6em; height:6.6em; margin-top:.55em;
+  background:radial-gradient(closest-side, rgba(255,198,94,.62), rgba(255,140,40,.22) 50%, transparent 76%);
+  filter:blur(.28em); mix-blend-mode:screen;
+}
+.saucer__contact{
+  width:6.1em; height:6.1em;
+  background:radial-gradient(closest-side, rgba(44,16,2,.86) 42%, rgba(44,16,2,.3) 70%, transparent 92%);
+  filter:blur(.24em);
+}
+
+/* ==========================================================================
+   5) SPOON & SUGAR CUBES
+   ========================================================================== */
+/* the spoon & sugars are real <button>s — same look, keyboard reachable */
+.spoon,.sugar,.simit-hit{
+  appearance:none; -webkit-appearance:none;
+  background:none; border:0; padding:0; font:inherit; cursor:pointer;
+}
+.spoon:focus-visible,.sugar:focus-visible,.simit-hit:focus-visible,.replay:focus-visible{
+  outline:2px solid rgba(255,214,160,.9); outline-offset:4px; border-radius:8px;
+}
+/* interactions stay locked until the pour finishes */
+.scene:not(.ready) .sugar,.scene:not(.ready) .spoon,.scene:not(.ready) .simit-hit{pointer-events:none}
+.spoon{
+  position:absolute; left:22.6em; top:27.9em; z-index:5;
+  width:7.1em; height:1.3em;
+  transform:translate(-50%,-50%) rotate(-12deg);
+  filter:drop-shadow(.09em .15em .09em rgba(16,6,0,.7));
+}
+/* light pool under the spoon — lifts it off the porcelain */
+.spoon::after{
+  content:""; position:absolute; left:44%; top:62%;
+  width:150%; height:200%; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(255,196,120,.28), transparent 74%);
+  filter:blur(.22em); pointer-events:none; z-index:-1;
+}
+.spoon::before{
+  content:""; position:absolute; right:0; top:50%;
+  width:5.1em; height:.38em; transform:translateY(-50%);
+  clip-path:polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+  background:linear-gradient(180deg,#ffffff,#ccd5de 36%,#7b8593 62%,#e6ecf1 100%);
+}
+.spoon i{
+  position:absolute; left:0; top:50%;
+  width:2.3em; height:1.26em; transform:translateY(-50%) rotate(-4deg);
+  border-radius:50%;
+  background:
+    radial-gradient(closest-side at 33% 26%, rgba(255,255,255,1), transparent 54%),
+    linear-gradient(158deg,#ffffff,#a6b1be 42%,#5c6877 66%,#dde4ea 100%);
+  box-shadow:inset 0 -.07em .12em rgba(255,255,255,.9), inset 0 .1em .18em rgba(30,40,50,.55);
+}
+.sugar{position:absolute; z-index:5; width:2.6em; height:3em}
+/* a warm pool of light under the cubes so they read against the dark wood */
+.sugar::before{
+  content:""; position:absolute; left:50%; top:76%;
+  width:230%; height:120%; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(255,190,110,.34), rgba(255,170,80,.1) 52%, transparent 78%);
+  filter:blur(.2em); pointer-events:none;
+}
+.cube{
+  display:block; position:relative; width:100%; height:100%;
+  clip-path:polygon(50% 0, 100% 28%, 100% 72%, 50% 100%, 0 72%, 0 28%);
+  /* brighter faces + a warm bounce on the shaded side → pops off the wood */
+  background:conic-gradient(from 0deg at 50% 56%,
+    #ffffff 0deg 60.7deg, #b6c1cc 60.7deg 180deg, #eaf1f6 180deg 299.3deg, #ffffff 299.3deg 360deg);
+  filter:drop-shadow(.11em .2em .12em rgba(12,5,0,.75));
+}
+.cube::after{
+  content:""; position:absolute; inset:0; opacity:.42;
+  background:
+    repeating-linear-gradient(62deg, rgba(255,255,255,.4) 0 .035em, rgba(80,100,120,.16) .035em .12em),
+    repeating-linear-gradient(-56deg, rgba(255,255,255,.28) 0 .03em, rgba(80,100,120,.12) .03em .15em);
+}
+.s1{left:7em;   top:25.5em; --fx:9.5em; --fy:-13.7em}
+.s2{left:9.2em; top:26.9em; --fx:7.3em; --fy:-15.1em}
+/* individual properties, NOT transform: they compose with sugar-y */
+.s2 .cube{rotate:5deg; scale:.92}
+
+/* ==========================================================================
+   6) TULIP TEA GLASS
+   ========================================================================== */
+.glass{
+  position:absolute; left:16.5em; top:11.6em; z-index:6;
+  width:11.6em; height:14.5em; transform:translateX(-50%);
+}
+.glass__inner{position:absolute; inset:0; clip-path:var(--g-in); overflow:hidden}
+.glass__refract{
+  position:absolute; inset:0;
+  /* gentle refraction: crystal, not fog — the table reads through */
+  -webkit-backdrop-filter:blur(.055em) saturate(1.3) brightness(1.01);
+          backdrop-filter:blur(.055em) saturate(1.3) brightness(1.01);
+  background:linear-gradient(180deg, rgba(208,234,255,.05), rgba(255,226,186,.03));
+}
+/* the tea */
+.tea{
+  position:absolute; left:0; right:0; top:3.02em; bottom:0;
+  background:
+    radial-gradient(76% 44% at 50% 92%, rgba(255,198,92,.66), transparent 74%),
+    radial-gradient(50% 34% at 34% 16%, rgba(255,152,50,.3), transparent 74%),
+    radial-gradient(44% 40% at 72% 60%, rgba(120,22,2,.36), transparent 76%),
+    linear-gradient(180deg, var(--tea-1) 0%, var(--tea-2) 34%, var(--tea-3) 68%, var(--tea-4) 100%);
+  opacity:.94;
+}
+/* dark band where the tea touches the wall — follows the silhouette */
+.tea__rim{
+  position:absolute; inset:0; clip-path:var(--g-wshadow);
+  background:linear-gradient(180deg, rgba(46,8,0,.6), rgba(66,14,0,.8) 40%, rgba(18,3,0,.9));
+  filter:blur(.11em);
+  /* the glass is empty above the tea line — don't darken there */
+  -webkit-mask:linear-gradient(180deg, transparent 0 20.2%, #000 21.6%);
+          mask:linear-gradient(180deg, transparent 0 20.2%, #000 21.6%);
+}
+/* tea surface — an ellipse fitted to the glass width at that height */
+.tea__top{
+  position:absolute; left:1.58em; top:2.38em;
+  width:8.45em; height:1.27em; border-radius:50%;
+  background:
+    radial-gradient(closest-side at 50% 2%, rgba(255,222,150,.9), transparent 46%),
+    radial-gradient(closest-side at 29% 30%, rgba(255,252,238,.98), transparent 20%),
+    radial-gradient(closest-side, rgba(235,124,44,1) 0 40%, #9e2f09 70%, #480f01 100%);
+  box-shadow:
+    inset 0 0 0 .05em rgba(255,204,120,.55),
+    inset 0 .08em .18em rgba(255,222,158,.65),
+    0 .1em .26em rgba(52,10,0,.7);
+}
+/* inner floor: the back wall seen through the tea → depth cue */
+.tea__floor{
+  position:absolute; left:2.43em; bottom:0.6em;
+  width:6.74em; height:1.36em; border-radius:50%;
+  background:radial-gradient(closest-side at 50% 82%, rgba(255,226,170,.55), transparent 54%);
+  box-shadow:
+    inset 0 -.1em .12em rgba(255,244,214,.6),
+    inset 0 .14em .24em rgba(40,7,0,.8);
+  filter:blur(.05em);
+}
+/* thick glass foot: lens, caustics, refracted saucer red */
+.glass__foot{
+  position:absolute; left:0; right:0; bottom:0; height:1.85em;
+  background:
+    radial-gradient(54% 150% at 50% 116%, rgba(255,240,196,.95), rgba(255,176,72,.42) 44%, transparent 74%),
+    radial-gradient(96% 70% at 50% 104%, rgba(255,252,244,.4), transparent 54%),
+    radial-gradient(90% 60% at 50% 100%, rgba(201,32,42,.26), transparent 66%),
+    linear-gradient(180deg, rgba(30,5,0,.9) 0%, rgba(104,30,2,.55) 28%,
+                            rgba(238,176,110,.5) 76%, rgba(255,240,212,.72) 100%);
+  filter:blur(.05em);
+}
+/* crisp speculars — real glass highlights are sharp, not blurry */
+.shine{position:absolute; inset:0; pointer-events:none}
+.shine--l{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 3%, rgba(255,255,255,.94) 14%, rgba(255,255,255,.36) 44%,
+    rgba(255,255,255,.82) 73%, rgba(255,255,255,0) 93%);
+  clip-path:polygon(14.6% 9%, 17.3% 21%, 20.7% 32.5%, 24.5% 43%, 27.9% 53.4%, 30.6% 63%,
+                    33.2% 63%, 30.5% 53.4%, 27.1% 43%, 23.3% 32.5%, 19.9% 21%, 17.1% 9%);
+  filter:blur(.016em);
+}
+.shine--l2{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 6%, rgba(255,255,255,.4) 20%, rgba(255,255,255,.12) 50%,
+    rgba(255,255,255,.32) 74%, rgba(255,255,255,0) 92%);
+  clip-path:polygon(18.6% 10%, 21.3% 21%, 24.7% 32.5%, 28.5% 43%, 31.9% 53.4%, 34.4% 63%,
+                    35.6% 63%, 33.1% 53.4%, 29.7% 43%, 25.9% 32.5%, 22.5% 21%, 19.8% 10%);
+  filter:blur(.03em);
+}
+.shine--r{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 5%, rgba(255,255,255,.52) 19%, rgba(255,255,255,.16) 50%,
+    rgba(255,255,255,.44) 76%, rgba(255,255,255,0) 93%);
+  clip-path:polygon(86.6% 10%, 83.8% 21%, 80.4% 32.5%, 76.6% 43%, 73.2% 53.4%, 70.5% 63%,
+                    68.6% 63%, 71.3% 53.4%, 74.7% 43%, 78.5% 32.5%, 81.9% 21%, 84.7% 10%);
+  filter:blur(.024em);
+}
+/* the glass flesh */
+.glass__wall{
+  position:absolute; inset:0; clip-path:var(--g-wall);
+  background:linear-gradient(97deg,
+    rgba(255,255,255,.96) 0%, rgba(200,228,255,.5) 18%, rgba(255,255,255,.3) 46%,
+    rgba(210,234,255,.46) 74%, rgba(255,255,255,.94) 100%);
+}
+/* the rim */
+.glass__rim{
+  position:absolute; left:1.16em; top:-0.35em;
+  width:9.28em; height:1.39em; border-radius:50%;
+  background:conic-gradient(from 180deg,
+    rgba(255,255,255,.97), rgba(182,214,242,.4) 22%, rgba(255,255,255,1) 50%,
+    rgba(182,214,242,.4) 78%, rgba(255,255,255,.97));
+  -webkit-mask:radial-gradient(closest-side, #0000 0 86%, #000 91% 100%);
+          mask:radial-gradient(closest-side, #0000 0 86%, #000 91% 100%);
+}
+
+/* ==========================================================================
+   7) STEAM
+   ========================================================================== */
+.steam{
+  position:absolute; left:16.5em; top:.2em; width:15em; height:12.2em;
+  transform:translateX(-50%); z-index:7; pointer-events:none;
+  mix-blend-mode:screen; filter:blur(.2em); opacity:.7;
+  -webkit-mask:linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+          mask:linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+}
+.steam::before{
+  content:""; position:absolute; left:50%; bottom:-.5em;
+  width:7.4em; height:2.6em; transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(closest-side,
+    rgba(var(--steam),.44), rgba(var(--steam),.15) 50%, rgba(var(--steam),0) 78%);
+  animation:breathe 4.6s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{opacity:.55; transform:translateX(-50%) scale(1)}
+  50%    {opacity:.85; transform:translateX(-50%) scale(1.2,1.35)}
+}
+.steam b{
+  position:absolute; bottom:0; left:50%;
+  width:var(--w,1.2em); height:calc(var(--w,1.2em) * 2.6);
+  margin-left:calc(var(--w,1.2em) / -2 + var(--x,0em));
+  border-radius:50%;
+  background:radial-gradient(closest-side,
+    rgba(var(--steam),.92), rgba(var(--steam),.36) 48%, rgba(var(--steam),0) 74%);
+  opacity:0;
+  animation:rise var(--dur,5.4s) cubic-bezier(.34,.06,.5,1) infinite;
+  animation-delay:var(--d,0s);
+  will-change:transform,opacity;
+}
+@keyframes rise{
+  0%   { opacity:0;   transform:translate3d(0,.9em,0) scale(.42) }
+  9%   { opacity:.9 }
+  38%  { opacity:.66; transform:translate3d(var(--dx,.7em),-3.1em,0) scale(1.45) rotate(6deg) }
+  68%  { opacity:.3;  transform:translate3d(calc(var(--dx,.7em) * .2),-6.2em,0) scale(2.15) rotate(-5deg) }
+  100% { opacity:0;   transform:translate3d(calc(var(--dx,.7em) * 2),-9.6em,0) scale(3.1) }
+}
+
+/* ==========================================================================
+   8) SESAME SPILLED ON THE TABLE
+   ========================================================================== */
+.crumbs{
+  position:absolute; left:25.4em; top:25em; z-index:5;
+  width:.22em; height:.16em; border-radius:50%;
+  filter:drop-shadow(.05em .07em .012em rgba(20,7,0,.85));
+  box-shadow:
+    5.78em 0.14em 0 0 var(--ses-1), 6.42em 0em 0 0 var(--ses-2),
+    5.94em 1.2em 0 0 var(--ses-3), 2.7em 1.96em 0 0 var(--ses-1),
+    8.68em 0.3em 0 0 var(--ses-2), 2.31em 0.21em 0 0 var(--ses-3),
+    4.62em 3.05em 0 0 var(--ses-1), 8.75em 1.38em 0 0 var(--ses-2),
+    10.13em 0.46em 0 0 var(--ses-3), 1.86em 0.21em 0 0 var(--ses-1),
+    12.47em 1.28em 0 0 var(--ses-2), 4.79em 3.07em 0 0 var(--ses-3),
+    5.72em 0.94em 0 0 var(--ses-1), 5.16em 2.35em 0 0 var(--ses-2),
+    9.49em 0.09em 0 0 var(--ses-3), 8.72em 0em 0 0 var(--ses-1),
+    5.81em 2.23em 0 0 var(--ses-2), 11.17em 1.56em 0 0 var(--ses-3),
+    12.07em 2.85em 0 0 var(--ses-1), 2.05em 2.05em 0 0 var(--ses-2),
+    1.82em 1em 0 0 var(--ses-3), 8.54em 3.09em 0 0 var(--ses-1),
+    6.18em 1.25em 0 0 var(--ses-2), 4.44em 0.04em 0 0 var(--ses-3),
+    9.43em 1.03em 0 0 var(--ses-1), 8.81em 2.44em 0 0 var(--ses-2),
+    1.35em 0.93em 0 0 var(--ses-3), 12.19em 0.07em 0 0 var(--ses-1);
+}
+
+/* ==========================================================================
+   9) COLOR GRADE + ULTRA-FINE GRAIN
+   ========================================================================== */
+.grade{
+  position:absolute; inset:0; z-index:9; pointer-events:none;
+  background:
+    radial-gradient(112% 92% at 36% 40%, transparent 34%, rgba(16,7,1,.5) 82%, rgba(6,2,0,.88) 100%),
+    linear-gradient(180deg, rgba(255,166,70,.05), transparent 36%);
+}
+.grain{
+  position:absolute; inset:0; z-index:10; pointer-events:none;
+  opacity:.09; mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,255,255,.8) .4px, transparent .5px),
+    radial-gradient(rgba(0,0,0,.8) .4px, transparent .5px),
+    radial-gradient(rgba(255,255,255,.5) .35px, transparent .45px);
+  background-size:3px 3px, 4px 5px, 7px 6px;
+  background-position:0 0, 1px 2px, 3px 1px;
+}
+.sign{
+  position:absolute; right:1.3em; bottom:.9em; z-index:11;
+  font-size:.58em; letter-spacing:.26em; text-transform:uppercase;
+  color:rgba(255,214,160,.34); text-shadow:0 .1em .3em rgba(0,0,0,.9);
+  -webkit-user-select:none; user-select:none;
+}
+
+/* ==========================================================================
+   10) TEAPOT & POURING TEA — the opening choreography
+   ---------------------------------------------------------------------------
+   The whole timeline shares ONE 9s duration; every element encodes its
+   action window as keyframe percentages → perfect sync, a single clock.
+   Static CSS = the final frame; the .play class plays the journey.
+   (With JS off or reduced motion, you simply see the finished frame.)
+   ========================================================================== */
+.demlik{
+  position:absolute; left:15.4em; top:1.6em; z-index:8;
+  width:10em; height:7.4em; pointer-events:none;
+  transform:translate(15em,-11em) rotate(6deg);   /* resting: off-stage */
+  transform-origin:60% 48%;
+  filter:drop-shadow(.18em .45em .4em rgba(0,0,0,.5));
+}
+.demlik i{position:absolute; display:block}
+.demlik__body{
+  left:2.9em; top:1.15em; width:6.4em; height:4.9em;
+  border-radius:52% 52% 48% 48% / 58% 58% 44% 44%;
+  background:
+    radial-gradient(closest-side at 32% 24%, rgba(255,255,255,.95), transparent 44%),
+    /* red band: not a straight line — a CURVED arc following the belly */
+    radial-gradient(160% 120% at 50% -62%, transparent 61.2%,
+      rgba(201,32,42,.95) 62.2% 66%, #a51520 66.5% 68.4%, transparent 69.4%),
+    /* warm table light reflected from below */
+    radial-gradient(70% 42% at 50% 97%, rgba(255,172,92,.3), transparent 72%),
+    linear-gradient(105deg, #fffdf6 0%, #f1e8d8 32%, #cfc1aa 60%, #94835f 87%, #685838 100%);
+  box-shadow:
+    inset -.5em -.6em 1.2em rgba(90,60,20,.4),
+    inset .3em .3em .8em rgba(255,255,255,.55),
+    inset 0 .55em .45em -.35em rgba(96,70,36,.45);  /* shadow under the lid */
+}
+.demlik__lid{
+  left:3.72em; top:.66em; width:4.76em; height:1.5em; border-radius:50%;
+  background:
+    radial-gradient(closest-side at 34% 28%, rgba(255,255,255,.9), transparent 55%),
+    linear-gradient(100deg,#fffef8,#dbcfba 55%,#a08d6b);
+  box-shadow:inset 0 -.18em .3em rgba(120,90,50,.45), 0 .16em .22em -.08em rgba(70,45,15,.5);
+}
+.demlik__lid::before{
+  content:""; position:absolute; left:50%; top:-.52em; width:.95em; height:.8em;
+  transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(closest-side at 35% 30%, #ff8d94, #c9202a 55%, #7c0d15);
+  box-shadow:0 .1em .16em rgba(60,10,10,.5);
+}
+.demlik__handle{
+  right:.12em; top:2em; width:2.45em; height:2.9em;
+  border:.42em solid; border-color:#e9dcc2 #98835c #6a5636 #d5c6a6;
+  border-radius:56% 64% 60% 44% / 52% 70% 62% 40%;
+  transform:rotate(-5deg);
+  box-shadow:.06em .12em .22em rgba(40,20,5,.4);
+}
+.demlik__spout{
+  left:.32em; top:2.02em; width:3.2em; height:2.4em;
+  clip-path:polygon(100% 16%, 70% 5%, 42% 7%, 20% 17%, 6% 33%, 0 49%, 3% 60%,
+                    14% 62%, 24% 52%, 40% 44%, 64% 46%, 88% 58%, 100% 70%);
+  background:
+    radial-gradient(90% 120% at 96% 45%, rgba(96,70,36,.4), transparent 46%), /* attachment shadow at the body */
+    linear-gradient(120deg,#fffdf4,#e6dac4 50%,#a5926e 86%);
+}
+.demlik__spout::after{
+  content:""; position:absolute; left:.02em; top:1em; width:.5em; height:.46em;
+  border-radius:50%; transform:rotate(-26deg);
+  background:radial-gradient(closest-side,#2a1408,#553318 80%);
+}
+.play .demlik{animation:demlik-pour 9s cubic-bezier(.45,.08,.3,1) both}
+@keyframes demlik-pour{
+  0%      {transform:translate(15em,-11em) rotate(6deg)}
+  13%     {transform:translate(.4em,.3em)  rotate(-9deg)}
+  18%,57% {transform:translate(0,0)        rotate(-24deg)}
+  63%     {transform:translate(.4em,.2em)  rotate(-6deg)}
+  78%,100%{transform:translate(15em,-11.5em) rotate(8deg)}
+}
+/* hand-held micro wobble while pouring (on an inner wrapper, so it
+   never conflicts with the outer timeline's transform) */
+.demlik__g{position:absolute; inset:0; transform-origin:60% 48%}
+.play .demlik__g{animation:demlik-wobble 9s linear both}
+@keyframes demlik-wobble{
+  0%,18%  {transform:rotate(0)}
+  23%     {transform:rotate(1deg)   translateY(.04em)}
+  29%     {transform:rotate(-.7deg)}
+  35%     {transform:rotate(.8deg)  translateY(.05em)}
+  41%     {transform:rotate(-.6deg)}
+  47%     {transform:rotate(.9deg)  translateY(.03em)}
+  53%     {transform:rotate(-.5deg)}
+  57%,100%{transform:rotate(0)}
+}
+
+/* pouring tea: above the rim (in air) + inside the glass (clipped, behind the tea) */
+.pour{
+  position:absolute; width:.5em; pointer-events:none;
+  /* a liquid column that narrows as it falls */
+  clip-path:polygon(18% 0, 82% 0, 66% 100%, 34% 100%);
+  background:linear-gradient(90deg,
+    rgba(120,30,2,0), rgba(206,88,20,.7) 26%, rgba(255,196,110,.92) 48%,
+    rgba(206,88,20,.7) 70%, rgba(120,30,2,0));
+  filter:drop-shadow(0 0 .1em rgba(255,150,50,.28));
+  transform:scaleY(0); transform-origin:top;
+}
+.pour::after{
+  content:""; position:absolute; inset:0; opacity:.25;
+  background:repeating-linear-gradient(180deg,
+    rgba(255,255,255,.3) 0 .2em, rgba(255,255,255,0) .2em .8em);
+}
+.pour--air{left:16.32em; top:6.85em; height:4.8em; z-index:6}
+/* NO z-index: DOM order keeps it behind the tea and the foot */
+.pour--in{left:5.62em; top:.2em; height:14.2em; width:.4em; opacity:.8}
+.play .pour--air{animation:pour-run 9s linear both}
+/* flow streaks + a gentle sway (both on ::after → no scaleY conflict) */
+.play .pour::after{
+  animation:pour-flow .3s linear infinite,
+            pour-sway 1.15s ease-in-out infinite alternate;
+}
+@keyframes pour-sway{
+  from{transform:skewX(-1.1deg) translateX(-.025em)}
+  to  {transform:skewX(1.1deg)  translateX(.025em)}
+}
+@keyframes pour-run{
+  0%,17.5%  {transform:scaleY(0)}
+  19.5%,56.5%{transform:scaleY(1)}
+  58.5%,100%{transform:scaleY(0)}
+}
+@keyframes pour-flow{from{background-position:0 0}to{background-position:0 .8em}}
+/* the inner stream ends at the rising surface: scaleY synced to the level */
+.play .pour--in{animation:pour-in-run 9s linear both}
+@keyframes pour-in-run{
+  0%,17.5%{transform:scaleY(0)}
+  19.5%   {transform:scaleY(1)}
+  24%     {transform:scaleY(.854)}
+  29%     {transform:scaleY(.732)}
+  33%     {transform:scaleY(.680)}
+  43%     {transform:scaleY(.497)}
+  53%     {transform:scaleY(.292)}
+  56.5%   {transform:scaleY(.23)}
+  58.5%,100%{transform:scaleY(0)}
+}
+
+/* the tea rise — level speed is inversely proportional to the glass
+   width at that height: slow in wide sections, fast through the waist */
+.play .tea{animation:tea-rise 9s linear both}
+@keyframes tea-rise{
+  0%,20%{transform:translateY(11.6em)}
+  24%   {transform:translateY(9.31em)}
+  29%   {transform:translateY(7.57em)}
+  33%   {transform:translateY(6.84em)}
+  43%   {transform:translateY(4.23em)}
+  53%   {transform:translateY(1.33em)}
+  58%,100%{transform:translateY(0)}
+}
+/* the surface ellipse follows the silhouette on the same schedule:
+   left/width sampled from the --g-in polygon (waist ≈ 70% is narrowest) */
+/* after the fill the surface gently breathes (the second animation only
+   touches filter, so it never fights the geometry keyframes) */
+.play .tea__top{
+  animation:tea-top 9s linear both,
+            surface-gloss 5.5s ease-in-out 6.2s infinite;
+}
+@keyframes surface-gloss{
+  0%,100%{filter:none}
+  50%    {filter:brightness(1.12) saturate(1.06)}
+}
+@keyframes tea-top{
+  /* top = waterline − height/2 → the ellipse CENTER tracks the level */
+  0%,22%{opacity:0; top:11.86em; left:2.67em; width:6.25em; height:.94em}
+  24%   {opacity:1; top:11.86em; left:2.67em; width:6.25em; height:.94em}
+  29%   {top:10.22em; left:3.31em; width:5.01em; height:.75em}
+  33%   {top:9.49em;  left:3.31em; width:4.97em; height:.75em}
+  43%   {top:6.79em;  left:2.71em; width:6.17em; height:.93em}
+  53%   {top:3.77em;  left:1.88em; width:7.83em; height:1.17em}
+  58%,100%{opacity:1; top:2.38em; left:1.58em; width:8.45em; height:1.27em}
+}
+/* churning glow where the stream lands */
+.tea__top::after{
+  content:""; position:absolute; left:35%; top:-30%; width:30%; height:96%;
+  border-radius:50%; opacity:0; filter:blur(.05em);
+  background:radial-gradient(closest-side,
+    rgba(255,246,218,.98), rgba(255,190,90,.55) 52%, transparent 80%);
+}
+.play .tea__top::after{animation:splash 9s linear both}
+@keyframes splash{
+  0%,23%{opacity:0;  transform:scale(.6)}
+  26%   {opacity:.95;transform:scale(1.15)}
+  32%   {opacity:.7; transform:scale(.9)}
+  38%   {opacity:.95;transform:scale(1.2)}
+  46%   {opacity:.75;transform:scale(.95)}
+  52%   {opacity:.9; transform:scale(1.12)}
+  57%   {opacity:.85;transform:scale(1)}
+  60%,100%{opacity:0;transform:scale(.7)}
+}
+.play .tea__rim{animation:rim-in 9s linear both}
+@keyframes rim-in{0%,42%{opacity:0}58%,100%{opacity:1}}
+.play .steam{animation:steam-in 9s linear both}
+@keyframes steam-in{0%,56%{opacity:0}66%,100%{opacity:.7}}
+
+/* ==========================================================================
+   11) AMBIENT LOOPS — bokeh drift, caustic shimmer
+   ========================================================================== */
+.bokeh{animation:bokeh-drift 11s ease-in-out infinite alternate}
+.b2{animation-duration:9s;   animation-delay:-3s}
+.b3{animation-duration:13s;  animation-delay:-6s}
+.b4{animation-duration:8s;   animation-delay:-2s}
+.b5{animation-duration:12s;  animation-delay:-5s}
+.b6{animation-duration:7.5s; animation-delay:-1s}
+@keyframes bokeh-drift{
+  from{transform:translate(0,0) scale(1)}
+  to  {transform:translate(.55em,-.35em) scale(1.09)}
+}
+.saucer__caustic2{animation:shimmer 5.2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:1}50%{opacity:.7}}
+/* a warm bar of light slowly sweeping across the table */
+.sweep{
+  position:absolute; left:0; right:0; top:calc(50% - 4em); bottom:0; z-index:2;
+  pointer-events:none; mix-blend-mode:soft-light; opacity:.55;
+  background:linear-gradient(100deg,
+    transparent 34%, rgba(255,196,116,.85) 50%, transparent 66%) no-repeat;
+  background-size:55% 100%;
+  background-position:-120% 0;
+  animation:sweep-pan 13s ease-in-out infinite;
+}
+@keyframes sweep-pan{
+  0%,12% {background-position:-120% 0}
+  55%,60%{background-position:220% 0}
+  100%   {background-position:220% 0}
+}
+
+/* ==========================================================================
+   12) INTERACTIONS — drop sugar, stir, shake the simit
+   ---------------------------------------------------------------------------
+   Every movement is CSS keyframes; JS only adds and removes classes.
+   ========================================================================== */
+/* sugar toss: linear X on the button, gravity-eased Y on the cube
+   → a true parabola. The cube tumbles, shrinking as it drops in. */
+.sugar.fly{animation:sugar-x 1.05s linear forwards; pointer-events:none; z-index:7}
+.sugar.fly .cube{animation:sugar-y 1.05s forwards}
+@keyframes sugar-x{to{transform:translate(var(--fx),0)}}
+@keyframes sugar-y{
+  0%  {transform:translateY(0) rotate(0) scale(1); animation-timing-function:cubic-bezier(.16,.8,.4,1)}
+  55% {transform:translateY(calc(var(--fy) - 3.2em)) rotate(190deg) scale(.92);
+       animation-timing-function:cubic-bezier(.55,0,.9,.5)}
+  92% {opacity:1}
+  100%{transform:translateY(var(--fy)) rotate(300deg) scale(.72); opacity:0}
+}
+/* the surface "plop": expanding ring + jumping droplets (inside the glass) */
+.plop{
+  position:absolute; left:1.58em; top:2.38em; width:8.45em; height:1.27em;
+  pointer-events:none; opacity:0;
+}
+.plop::before{
+  content:""; position:absolute; left:34%; top:22%; width:32%; height:56%;
+  border-radius:50%; border:.09em solid rgba(255,232,172,.9);
+}
+.plop::after{
+  content:""; position:absolute; left:49%; top:30%; width:.22em; height:.3em;
+  border-radius:50%; background:rgba(255,236,196,.95);
+  box-shadow:-.7em -.1em 0 -.04em rgba(255,236,196,.9), .68em .05em 0 -.06em rgba(255,228,170,.85),
+             -.3em -.2em 0 -.08em rgba(255,240,208,.9), .35em -.16em 0 -.07em rgba(255,232,182,.9);
+}
+.plop.go{animation:plop-fade .85s ease-out forwards}
+.plop.go::before{animation:plop-ring .85s ease-out forwards}
+.plop.go::after{animation:plop-drops .7s cubic-bezier(.2,.6,.6,1) forwards}
+@keyframes plop-fade{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes plop-ring{from{transform:scale(.25); opacity:.95}to{transform:scale(2.4); opacity:0}}
+@keyframes plop-drops{
+  0%  {transform:translateY(.1em) scale(.6); opacity:1}
+  45% {transform:translateY(-1.05em) scale(1)}
+  100%{transform:translateY(.25em) scale(.8); opacity:0}
+}
+/* dissolving sugar: tiny rising bubbles */
+.fizz{
+  position:absolute; left:5.35em; top:4.4em; width:.15em; height:.15em;
+  border-radius:50%; opacity:0; pointer-events:none;
+  background:rgba(255,236,200,.55);
+  box-shadow:
+    -1.3em 2.6em 0 0 rgba(255,236,200,.5), -.5em 3.9em 0 .02em rgba(255,228,180,.45),
+     .6em 3.1em 0 0 rgba(255,240,210,.5),  1.2em 4.4em 0 -.02em rgba(255,232,190,.4),
+    -.9em 5.2em 0 0 rgba(255,236,200,.42),  .2em 5.8em 0 .02em rgba(255,228,180,.4),
+     1em 6.4em 0 -.03em rgba(255,240,210,.38), -.3em 7em 0 0 rgba(255,232,190,.35)}
+.fizz.go{animation:fizz-rise 1.7s ease-in forwards}
+@keyframes fizz-rise{
+  0%  {opacity:0; transform:translateY(2.4em)}
+  22% {opacity:.9}
+  100%{opacity:0; transform:translateY(-1.6em)}
+}
+/* spoon: lift off the saucer → dip into the glass → two laps → settle back */
+.stirring .spoon{animation:spoon-stir 4.4s cubic-bezier(.45,.05,.3,1) both; z-index:8; pointer-events:none}
+@keyframes spoon-stir{
+  0%  {transform:translate(-50%,-50%) rotate(-12deg)}
+  15% {transform:translate(calc(-50% - 4.6em), calc(-50% - 11.8em)) rotate(-52deg)}
+  22% {transform:translate(calc(-50% - 4.1em), calc(-50% - 13.5em)) rotate(-62deg)}
+  29% {transform:translate(calc(-50% - 3.55em),calc(-50% - 13.62em)) rotate(-58deg)}
+  36% {transform:translate(calc(-50% - 4.1em), calc(-50% - 13.74em)) rotate(-62deg)}
+  43% {transform:translate(calc(-50% - 4.65em),calc(-50% - 13.62em)) rotate(-66deg)}
+  50% {transform:translate(calc(-50% - 4.1em), calc(-50% - 13.5em))  rotate(-62deg)}
+  57% {transform:translate(calc(-50% - 3.55em),calc(-50% - 13.62em)) rotate(-58deg)}
+  64% {transform:translate(calc(-50% - 4.1em), calc(-50% - 13.74em)) rotate(-62deg)}
+  71% {transform:translate(calc(-50% - 4.65em),calc(-50% - 13.62em)) rotate(-66deg)}
+  80% {transform:translate(calc(-50% - 4.3em), calc(-50% - 12.2em))  rotate(-48deg)}
+  100%{transform:translate(-50%,-50%) rotate(-12deg)}
+}
+/* vortex on the surface: conic light arms spinning inside the ellipse */
+.vortex{
+  position:absolute; left:1.58em; top:2.38em; width:8.45em; height:1.27em;
+  border-radius:50%; overflow:hidden; opacity:0; pointer-events:none;
+  mix-blend-mode:screen;
+}
+.vortex i{
+  position:absolute; left:50%; top:50%; width:8.45em; height:8.45em;
+  margin:-4.225em 0 0 -4.225em; display:block;
+  background:conic-gradient(from 0deg,
+    transparent 0 38deg,  rgba(255,214,150,.75) 58deg 72deg,  transparent 94deg 156deg,
+    rgba(255,200,130,.55) 182deg 202deg, transparent 226deg 294deg,
+    rgba(255,222,162,.48) 316deg 336deg, transparent 358deg);
+  filter:blur(.1em);
+}
+.stirring .vortex{animation:vortex-fade 4.4s linear both}
+.stirring .vortex i{animation:vortex-spin .55s linear infinite}
+@keyframes vortex-spin{to{transform:rotate(360deg)}}
+@keyframes vortex-fade{0%,16%{opacity:0}26%,68%{opacity:.85}82%,100%{opacity:0}}
+/* --- call-outs: little labels with leader lines that point straight at the
+   interactive props, so nobody has to guess. Each one retires the moment
+   its prop is used (JS adds .used-sugar / .used-spoon / .used-simit). --- */
+.tags{position:absolute; inset:0; z-index:9; pointer-events:none}
+.tag{position:absolute; font-size:1em}
+.tag b{
+  display:block; font:700 .5em/1 ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
+  color:rgba(255,232,196,.96);
+  background:rgba(28,15,5,.62); border:1px solid rgba(255,206,150,.4);
+  border-radius:2em; padding:.62em 1.05em;
+  box-shadow:0 .35em .9em rgba(0,0,0,.55), inset 0 0 .8em rgba(255,190,110,.14);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+/* the leader line: a hairline that fades out as it reaches the prop */
+.tag::after{
+  content:""; position:absolute; left:var(--lx); top:var(--ly);
+  width:var(--lw); height:1px; transform:rotate(var(--la));
+  transform-origin:left center;
+  background:linear-gradient(90deg, rgba(255,214,160,.85), rgba(255,214,160,.12));
+}
+.tag{opacity:0; transform:translateY(.5em); transition:opacity .6s, transform .6s}
+.scene.ready .tag{opacity:1; transform:none}
+.scene.ready .tag--sugar{transition-delay:.15s}
+.scene.ready .tag--spoon{transition-delay:.4s}
+.scene.ready .tag--simit{transition-delay:.65s}
+/* retire each call-out once its prop has been used */
+.scene.used-sugar .tag--sugar,
+.scene.used-spoon .tag--spoon,
+.scene.used-simit .tag--simit{opacity:0; transform:translateY(.4em); transition-delay:0s}
+
+.tag--sugar{left:1.6em;  top:20.9em; --lx:1.1em; --ly:2em;  --lw:5.2em; --la:40deg}
+.tag--spoon{left:27.8em; top:29.1em; --lx:.1em;  --ly:.7em; --lw:2.6em; --la:-141deg}
+.tag--simit{left:37.8em; top:12.4em; --lx:1em;   --ly:2em;  --lw:4.1em; --la:136deg}
+
+/* --- discoverability: until a prop is used it keeps taking its turn to
+   glow "click me"; hover/focus answers with a warm glow --- */
+@keyframes beckon-cube{
+  0%,100%{filter:drop-shadow(.11em .2em .12em rgba(12,5,0,.75))}
+  50%{filter:drop-shadow(.11em .2em .12em rgba(12,5,0,.75))
+             drop-shadow(0 0 .45em rgba(255,198,104,.95))}
+}
+@keyframes beckon-spoon{
+  0%,100%{filter:drop-shadow(.09em .15em .09em rgba(16,6,0,.7))}
+  50%{filter:drop-shadow(.09em .15em .09em rgba(16,6,0,.7))
+             drop-shadow(0 0 .5em rgba(255,198,104,.9))}
+}
+@keyframes beckon-simit{
+  0%,100%{filter:blur(.012em)}
+  50%{filter:blur(.012em) drop-shadow(0 0 .7em rgba(255,190,95,.75))}
+}
+/* NOTE: :not(.stirring)/:not(.jiggle) are required — these rules have
+   higher specificity and would otherwise override the stir/jiggle
+   animations */
+.scene.ready:not(.used-sugar) .sugar:not(.fly) .cube{animation:beckon-cube 2.6s ease-in-out .3s infinite}
+.scene.ready:not(.stirring):not(.used-spoon) .spoon{animation:beckon-spoon 2.6s ease-in-out 1.1s infinite}
+.scene.ready:not(.jiggle):not(.used-simit) .simit-wrap{animation:beckon-simit 2.6s ease-in-out 1.9s infinite}
+.scene.ready .sugar:not(.fly):hover .cube,
+.scene.ready .sugar:not(.fly):focus-visible .cube{
+  filter:drop-shadow(.11em .2em .12em rgba(12,5,0,.75))
+         drop-shadow(0 0 .4em rgba(255,198,104,.95));
+  animation:none;
+}
+.scene.ready:not(.stirring) .spoon:hover,
+.scene.ready:not(.stirring) .spoon:focus-visible{
+  filter:drop-shadow(.09em .15em .09em rgba(16,6,0,.7))
+         drop-shadow(0 0 .45em rgba(255,198,104,.9));
+  animation:none;
+}
+.scene.ready:not(.jiggle) .simit-wrap:hover,
+.scene.ready:not(.jiggle) .simit-wrap:has(.simit-hit:focus-visible){
+  filter:blur(.012em) drop-shadow(0 0 .6em rgba(255,190,95,.7));
+  animation:none;
+}
+
+/* simit click: invisible hit area + jiggle + falling sesame */
+.simit-hit{position:absolute; inset:4%; border-radius:50%; z-index:4}
+.jiggle .simit-wrap{animation:simit-jiggle .9s cubic-bezier(.34,1.45,.4,1) both}
+@keyframes simit-jiggle{
+  0%  {transform:translate(-50%,-50%) rotate(-5deg) scaleY(.54)}
+  22% {transform:translate(-50%,-53%) rotate(-3.4deg) scaleY(.5)  scaleX(1.03)}
+  48% {transform:translate(-50%,-48.6%) rotate(-6.2deg) scaleY(.585) scaleX(.985)}
+  72% {transform:translate(-50%,-50.6%) rotate(-4.6deg) scaleY(.528) scaleX(1.01)}
+  100%{transform:translate(-50%,-50%) rotate(-5deg) scaleY(.54)}
+}
+.seedfall{
+  position:absolute; left:30.6em; top:22.6em; z-index:4;
+  width:.3em; height:.22em; border-radius:50%; opacity:0; pointer-events:none;
+  background:var(--ses-2);
+  box-shadow:-.7em .25em 0 0 var(--ses-1), .5em .55em 0 -.02em var(--ses-2),
+              1.4em .1em 0 0 var(--ses-3), 2.2em .45em 0 -.03em var(--ses-1);
+}
+.jiggle .seedfall{animation:seeds-drop .85s cubic-bezier(.45,0,.9,.6) both}
+@keyframes seeds-drop{
+  0%  {opacity:0; transform:translateY(-.3em)}
+  14% {opacity:1}
+  100%{opacity:0; transform:translate(.3em,2.4em)}
+}
+/* drifting dust motes — depth in the background */
+.motes{position:absolute; left:0; right:0; top:0; height:13em; z-index:1; pointer-events:none}
+.motes i{
+  position:absolute; left:var(--mx); top:var(--my); display:block;
+  width:.14em; height:.14em; border-radius:50%;
+  background:rgba(255,222,172,.85); opacity:0; filter:blur(.02em);
+  animation:mote 12s linear infinite; animation-delay:var(--md,0s);
+}
+@keyframes mote{
+  0%  {opacity:0; transform:translate(0,1.6em)}
+  14% {opacity:.65}
+  62% {opacity:.4}
+  100%{opacity:0; transform:translate(1.3em,-4.2em)}
+}
+
+/* replay button — a real control that lives OUTSIDE the scene */
+.replay{
+  position:fixed; left:1rem; bottom:1rem; z-index:20;
+  font:600 .72rem/1 ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(255,214,160,.75); background:rgba(20,10,3,.55);
+  border:1px solid rgba(255,214,160,.28); border-radius:2em;
+  padding:.62em 1.1em; cursor:pointer;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  transition:color .2s,border-color .2s,background .2s;
+}
+.replay:hover{color:#ffe2b8; border-color:rgba(255,214,160,.6); background:rgba(40,20,6,.7)}
+.replay:focus-visible{outline:2px solid #ffca7a; outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .steam b{animation:none; opacity:.36; transform:translateY(-2.6em) scale(1.5)}
+  .steam::before{animation:none}
+  .scene{transition:none}
+  /* timeline, ambient loops and interaction animations all off
+     → the static final frame */
+  .play .demlik,.play .pour,.play .pour::after,.play .tea,.play .tea__top,
+  .play .tea__top::after,.play .tea__rim,.play .steam,
+  .bokeh,.saucer__caustic2,body::before,.motes i,.sweep,.play .demlik__g,
+  .sugar.fly,.sugar.fly .cube,.stirring .spoon,.stirring .vortex,.stirring .vortex i,
+  .jiggle .simit-wrap,.jiggle .seedfall,.plop.go,.plop.go::before,.plop.go::after,
+  .fizz.go,
+  .scene.ready:not(.used-sugar) .sugar:not(.fly) .cube,
+  .scene.ready:not(.stirring):not(.used-spoon) .spoon,
+  .scene.ready:not(.jiggle):not(.used-simit) .simit-wrap{animation:none}
+  .sugar,.spoon,.simit-hit{pointer-events:none; cursor:default}
+  .tag{transition:none}
+  .replay,.tags{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene" role="group"
+     aria-label="Interactive scene: a tulip glass of Turkish tea poured from a porcelain teapot onto a red-and-white saucer, with sugar cubes, a teaspoon and a sesame simit on a dark wooden table. Use the buttons inside to drop sugar into the tea, stir it, or shake the simit.">
+
+  <div class="backdrop">
+    <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span>
+    <span class="bokeh b4"></span><span class="bokeh b5"></span><span class="bokeh b6"></span>
+    <span class="bokeh b7"></span><span class="bokeh b8"></span>
+  </div>
+
+  <div class="table"></div>
+  <div class="horizon"></div>
+  <div class="dof-far"></div>
+  <div class="sweep" aria-hidden="true"></div>
+
+  <div class="stage">
+
+  <!-- drifting dust motes -->
+  <div class="motes" aria-hidden="true">
+    <i style="--mx:6em;  --my:4em;  --md:0s"></i>
+    <i style="--mx:12em; --my:7em;  --md:-3s"></i>
+    <i style="--mx:20em; --my:3em;  --md:-6s"></i>
+    <i style="--mx:27em; --my:8em;  --md:-9s"></i>
+    <i style="--mx:36em; --my:5em;  --md:-4.5s"></i>
+    <i style="--mx:41em; --my:9em;  --md:-7.5s"></i>
+  </div>
+
+  <!-- crusty sesame simit (click → jiggles, sheds sesame) -->
+  <div class="simit-cast"></div>
+  <div class="simit-wrap">
+    <div class="simit-side"></div>
+    <div class="simit">
+      <i class="tw" style="--p:0deg; --r0:34%; --r1:37%; --r2:42.4%; --r3:45.6%"></i>
+      <i class="tw" style="--p:4.6deg; --r0:42.1%; --r1:45.1%; --r2:50.5%; --r3:53.7%"></i>
+      <i class="tw" style="--p:9.2deg; --r0:50.2%; --r1:53.2%; --r2:58.6%; --r3:61.8%"></i>
+      <i class="tw" style="--p:13.8deg; --r0:58.3%; --r1:61.3%; --r2:66.7%; --r3:69.9%"></i>
+      <i class="tw" style="--p:18.4deg; --r0:66.4%; --r1:69.4%; --r2:74.8%; --r3:78%"></i>
+      <i class="tw" style="--p:23deg; --r0:74.5%; --r1:77.5%; --r2:82.9%; --r3:86.1%"></i>
+      <i class="tw" style="--p:27.6deg; --r0:82.6%; --r1:85.6%; --r2:91%; --r3:94.2%"></i>
+      <div class="crust"></div>
+      <div class="pores"></div>
+      <div class="seeds"><i></i></div>
+    </div>
+    <div class="simit-hole"></div>
+    <button class="simit-hit" type="button" title="Shake the simit"
+            aria-label="Shake the simit — sesame seeds fall off"></button>
+  </div>
+  <i class="seedfall" aria-hidden="true"></i>
+
+  <!-- nostalgic red-and-white saucer -->
+  <div class="saucer">
+    <div class="saucer__shadow"></div>
+    <div class="saucer__edge"></div>
+    <div class="saucer__scallops"></div>
+    <div class="saucer__band"></div>
+    <div class="saucer__body"></div>
+    <div class="saucer__pattern"></div>
+    <div class="saucer__glaze"></div>
+    <div class="saucer__well"></div>
+    <div class="saucer__caustic"></div>
+    <div class="saucer__caustic2"></div>
+    <div class="saucer__contact"></div>
+  </div>
+
+  <button class="spoon" type="button" title="Stir the tea"
+          aria-label="Pick up the spoon and stir the tea"><i></i></button>
+  <button class="sugar s1" type="button" title="Drop sugar"
+          aria-label="Drop a sugar cube into the tea"><i class="cube"></i></button>
+  <button class="sugar s2" type="button" title="Drop sugar"
+          aria-label="Drop the second sugar cube"><i class="cube"></i></button>
+
+  <!-- porcelain teapot + tea in mid-air (pours on load, then leaves) -->
+  <div class="demlik">
+    <div class="demlik__g">
+      <i class="demlik__handle"></i>
+      <i class="demlik__body"></i>
+      <i class="demlik__lid"></i>
+      <i class="demlik__spout"></i>
+    </div>
+  </div>
+  <div class="pour pour--air"></div>
+
+  <!-- the tulip ("ince belli") tea glass -->
+  <div class="glass">
+    <div class="glass__inner">
+      <div class="glass__refract"></div>
+      <div class="pour pour--in"></div>
+      <div class="tea"></div>
+      <div class="tea__floor"></div>
+      <div class="tea__rim"></div>
+      <div class="tea__top"></div>
+      <div class="vortex" aria-hidden="true"><i></i></div>
+      <div class="plop" aria-hidden="true"></div>
+      <div class="fizz" aria-hidden="true"></div>
+      <div class="glass__foot"></div>
+      <div class="shine shine--l"></div>
+      <div class="shine shine--l2"></div>
+      <div class="shine shine--r"></div>
+    </div>
+    <div class="glass__wall"></div>
+    <div class="glass__rim"></div>
+  </div>
+
+  <!-- rising steam -->
+  <div class="steam">
+    <b style="--x:-2.1em; --w:1.20em; --dx:-1.6em; --dur:5.6s; --d:-0.0s"></b>
+    <b style="--x:-1.1em; --w:1.55em; --dx: 0.9em; --dur:6.4s; --d:-0.9s"></b>
+    <b style="--x: 0.2em; --w:1.05em; --dx: 2.0em; --dur:5.0s; --d:-1.8s"></b>
+    <b style="--x: 1.6em; --w:1.75em; --dx:-1.1em; --dur:7.1s; --d:-2.6s"></b>
+    <b style="--x:-0.2em; --w:2.10em; --dx: 1.3em; --dur:8.2s; --d:-3.5s"></b>
+    <b style="--x: 1.2em; --w:0.95em; --dx:-2.1em; --dur:6.0s; --d:-4.4s"></b>
+    <b style="--x:-1.5em; --w:1.70em; --dx: 1.7em; --dur:7.6s; --d:-5.2s"></b>
+    <b style="--x: 0.8em; --w:1.35em; --dx:-1.3em; --dur:5.3s; --d:-6.1s"></b>
+    <b style="--x:-0.6em; --w:2.35em; --dx: 0.6em; --dur:9.0s; --d:-7.0s"></b>
+  </div>
+
+  <div class="crumbs"></div>
+
+  <!-- call-outs pointing at the three interactive props -->
+  <div class="tags" aria-hidden="true">
+    <span class="tag tag--sugar"><b>drop sugar</b></span>
+    <span class="tag tag--spoon"><b>stir</b></span>
+    <span class="tag tag--simit"><b>shake</b></span>
+  </div>
+
+  </div><!-- /.stage -->
+
+  <div class="grade"></div>
+  <div class="grain"></div>
+  <div class="sign">çay &amp; simit · pure css</div>
+</div>
+
+<p class="caption" aria-hidden="true">— brewed rabbit-blood red · enjoy —</p>
+
+<button class="replay" id="replay" type="button" title="Replay the pour"
+        aria-label="Brew it again — replay the tea pour">
+  brew again ⟳
+</button>
+
+<script>
+/* Every visual and EVERY movement is CSS. JS is only the conductor:
+   it toggles classes and never computes positions or timing. */
+const scene = document.getElementById('scene');
+/* the preference is read LIVE (not a captured boolean) → interactions
+   survive a mid-session change; the 'change' listener resets state */
+const rmq = matchMedia('(prefers-reduced-motion: reduce)');
+const retrigger = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+/* animationend listeners of interrupted flights/stirs are all
+   cancelled in one go when re-brewing */
+let flightAC = new AbortController();
+
+/* --- opening choreography + re-brew (also resets interactions) --- */
+const play = () => {
+  flightAC.abort();
+  flightAC = new AbortController();
+  scene.classList.remove('play', 'ready', 'stirring', 'jiggle',
+                         'used-sugar', 'used-spoon', 'used-simit');
+  document.querySelectorAll('.sugar').forEach((b) => { b.classList.remove('fly'); b.disabled = false; });
+  document.querySelectorAll('.plop, .fizz').forEach((el) => el.classList.remove('go'));
+  void scene.offsetWidth;
+  scene.classList.add('play');
+  clearTimeout(play.timer);
+  play.timer = setTimeout(() => scene.classList.add('ready'), rmq.matches ? 0 : 6300);
+};
+requestAnimationFrame(play);
+document.getElementById('replay').addEventListener('click', play);
+rmq.addEventListener('change', play);
+
+/* --- interactions: unlocked after the pour; off under reduced motion --- */
+const whenReady = (fn) => (e) => {
+  if (rmq.matches || !scene.classList.contains('ready')) return;
+  fn(e);
+};
+
+const plop = document.querySelector('.plop');
+const fizz = document.querySelector('.fizz');
+document.querySelectorAll('.sugar').forEach((btn) => {
+  btn.addEventListener('click', whenReady(() => {
+    if (btn.classList.contains('fly')) return;
+    scene.classList.add('used-sugar');
+    btn.classList.add('fly');
+    btn.disabled = true;
+    btn.addEventListener('animationend', function onEnd(e) {
+      if (e.animationName !== 'sugar-x') return;   // the cube's Y animation bubbles up here too
+      btn.removeEventListener('animationend', onEnd);
+      retrigger(plop, 'go');
+      retrigger(fizz, 'go');
+    }, { signal: flightAC.signal });
+  }));
+});
+
+const spoon = document.querySelector('.spoon');
+spoon.addEventListener('click', whenReady(() => {
+  if (scene.classList.contains('stirring')) return;
+  scene.classList.add('stirring', 'used-spoon');
+  spoon.addEventListener('animationend', function onEnd(e) {
+    if (e.animationName !== 'spoon-stir') return;
+    spoon.removeEventListener('animationend', onEnd);
+    scene.classList.remove('stirring');
+  }, { signal: flightAC.signal });
+}));
+
+document.querySelector('.simit-hit')
+  .addEventListener('click', whenReady(() => {
+    scene.classList.add('used-simit');
+    retrigger(scene, 'jiggle');
+  }));
+
+/* --- subtle pointer parallax — adds a feel of 3D depth --- */
+addEventListener('pointermove', (e) => {
+  const x = e.clientX / innerWidth  - .5;
+  const y = e.clientY / innerHeight - .5;
+  scene.style.setProperty('--tx', (x * 5).toFixed(2) + 'deg');
+  scene.style.setProperty('--ty', (-y * 3.5).toFixed(2) + 'deg');
+});
+/* pointerleave fires on document, not window — resets the tilt on exit */
+document.addEventListener('pointerleave', () => {
+  scene.style.removeProperty('--tx');
+  scene.style.removeProperty('--ty');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demlik — a Turkish Tea House in Kadıköy</title>
+<meta name="description" content="Demlik is a four-table Turkish tea house in Kadıköy, İstanbul. Black Sea tea brewed the slow way, warm sesame bread rings from the bakery next door." />
+<meta property="og:title" content="Demlik — a Turkish Tea House in Kadıköy" />
+<meta property="og:description" content="Black Sea tea brewed the slow way, warm sesame bread rings from the bakery next door." />
+<meta name="theme-color" content="#faf4e8" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#16100a" media="(prefers-color-scheme: dark)" />
+<!-- PNG first: Safari ignores SVG favicons and takes the PNG; Chromium/Firefox prefer the SVG -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJaSURBVFhHzZVNaNNgGMcLa9p8tOmOXuwb3Nz64XBM2lUc7aRYS1FWZRNv7iIMBOlxiqyIlM3BKDIdbA42P1tQqVvBIYPmsLksDDash4qXHUR6FLz0+EgOO+zRrGnyCv7gd8r7/z/k4Q2x2f5XlIXpmzuv5z7ScmP2wS0840i+VcpPf32vAS2r5VdFPONIfnzZTKxO3AZabj2bvYFnNKU6Iu5Xr3nAqp9HPA3cbYjdYbG0OywCBRXcbQg1LY7vXBHBslfFPO42xNZlMakMuYGCo7jbEPKQp33jkhusupnie3G3YSop176ccoNZKym3uQt4wHpSKK0nXWDai4K5C3jAh4SQWUu4wLQXhEnc2RJyzMaW43ytHBegVVfjQr0U87TjzpZZiXGR9+d5aNWVGJ/EXaZ5E+Um30Z5MOq7KLeEOyyxFLOxxQGuVhzgoJmFcyyd1WNehLnIy7McNPN5hOLqMcv9bH65nwNdw1wBZ6iyGObSiyEW9FwIOcdwhirzZxy++T4W9Jzr4yI4QxXtMj7pdYKej0P8MZyhSr7HkXnU4wQ9tec4Q40ssbEzQaY+E3SAvkxdO4ezVJjy2TMP/Qw0UzuHs5bR3irXxdRz3Qw0tesfbCF7khm932kHo2Y77XQ/x2xH2+DECTsY9V5HWxp3WEJb6R2vvXGX2MGIWWKj/y/IeXl12uuGZk4dF77ibEsopFvaJr6MKgUKqhSQVSnQUKUAmFTLlxQSGP9ETvnwrD9QSHDwLyXUVIjvOp55CJkQViX+sW3Jv7Yt+X/iApNqG5S1re6R04fuxm9H/8Xfn0YUcwAAAABJRU5ErkJggg==" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🫖%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Demlik",
+  "description": "A four-table Turkish tea house in Kadıköy. Fictional — built for the DEV Frontend Challenge.",
+  "servesCuisine": "Turkish",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Moda Caddesi 47",
+    "addressLocality": "Kadıköy, İstanbul",
+    "addressCountry": "TR"
+  },
+  "openingHours": ["Mo-Fr 07:00-22:00", "Sa-Su 08:00-23:00"]
+}
+</script>
+
+<style>
+/* ==========================================================================
+   DEMLIK — landing page
+   Design tokens · light first, dark via media query + [data-theme] override
+   ========================================================================== */
+:root{
+  --bg:#faf4e8;          --surface:#fffdf6;      --surface-2:#f3ead8;
+  --ink:#2c1c10;         --muted:#6b5844;        --line:#e4d7bf;
+  --brand:#a8430f;       --brand-ink:#8a3408;    --accent:#c9202a;
+  --on-brand:#fff8ee;    --on-accent:#ffffff;
+  --tea-1:#d2560f;       --tea-2:#8a2c06;
+  --shadow:0 1px 2px rgba(60,35,10,.06), 0 12px 32px -12px rgba(60,35,10,.18);
+  --radius:14px;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16100a;        --surface:#211912;      --surface-2:#2a2014;
+    --ink:#f3e8d7;       --muted:#b7a68e;        --line:#3a2d1d;
+    --brand:#e0813e;     --brand-ink:#eda05f;    --accent:#e35560;
+    --on-brand:#2c1408;  --on-accent:#2b0a0d;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 36px -12px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16100a;          --surface:#211912;      --surface-2:#2a2014;
+  --ink:#f3e8d7;         --muted:#b7a68e;        --line:#3a2d1d;
+  --brand:#e0813e;       --brand-ink:#eda05f;    --accent:#e35560;
+  --on-brand:#2c1408;    --on-accent:#2b0a0d;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 36px -12px rgba(0,0,0,.55);
+}
+
+/* ---------- base ------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:1.0625rem; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .45s ease, color .45s ease;  /* smooth theme cross-fade */
+}
+.hours,.ticker,.visit__note,.dish__emoji,.subscribe input{
+  transition:background-color .45s ease, color .45s ease, border-color .45s ease;
+}
+h1,h2,h3{font-family:var(--font-display); line-height:1.12; margin:0 0 .5em; font-weight:650; letter-spacing:-.01em}
+p{margin:0 0 1em}
+img{max-width:100%}
+a{color:var(--brand-ink)}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--brand); outline-offset:3px; border-radius:4px}
+::selection{background:var(--brand); color:var(--bg)}
+
+.wrap{width:min(1080px, 100% - 2.5rem); margin-inline:auto}
+.section{padding-block:clamp(4rem, 9vw, 7rem)}
+.eyebrow{
+  display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--brand-ink); margin-bottom:1rem;
+}
+.section-title{font-size:clamp(1.9rem, 4.5vw, 2.8rem)}
+.section-lede{max-width:56ch; color:var(--muted); font-size:1.1rem}
+
+/* skip link: hidden until focused */
+.skip-link{
+  position:absolute; left:1rem; top:-4rem; z-index:100;
+  background:var(--ink); color:var(--bg); font-weight:700;
+  padding:.7em 1.2em; border-radius:0 0 10px 10px; text-decoration:none;
+  transition:top .2s;
+}
+.skip-link:focus{top:0}
+
+/* ---------- header ------------------------------------------------------ */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:background-color .45s ease, box-shadow .3s ease;
+}
+.site-header.scrolled{box-shadow:0 8px 28px -14px rgba(50,28,8,.45)}
+.site-header .wrap{display:flex; align-items:center; gap:1.5rem; min-height:4.25rem}
+.brand{
+  display:flex; align-items:center; gap:.6rem; margin-right:auto;
+  font-family:var(--font-display); font-size:1.45rem; font-weight:750;
+  color:var(--ink); text-decoration:none; letter-spacing:.01em;
+}
+.brand:hover{color:var(--brand-ink)}
+/* logo mark: a tiny tulip glass drawn with CSS */
+.brand__mark{
+  width:1.05em; height:1.35em; display:inline-block; position:relative; flex:none;
+}
+.brand__mark::before{
+  content:""; position:absolute; inset:0;
+  clip-path:polygon(4% 0, 96% 0, 88% 36%, 70% 58%, 68% 70%, 76% 84%, 72% 100%, 28% 100%, 24% 84%, 32% 70%, 30% 58%, 12% 36%);
+  background:linear-gradient(180deg, var(--tea-1) 18%, var(--tea-2) 90%);
+}
+.site-nav{display:flex; align-items:center; gap:.25rem}
+.site-nav a{
+  color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem;
+  padding:.55em .85em; border-radius:99px;
+}
+.site-nav a:hover{background:var(--surface-2); color:var(--brand-ink)}
+
+.theme-toggle{
+  display:inline-flex; align-items:center; gap:.5em;
+  background:var(--surface-2); color:var(--ink); border:1px solid var(--line);
+  font:600 .82rem/1 var(--font-body); padding:.6em .95em; border-radius:99px;
+  cursor:pointer; transition:border-color .2s;
+}
+.theme-toggle:hover{border-color:var(--brand)}
+.theme-toggle .icon{width:.95em; height:.95em; border-radius:50%; background:var(--brand); position:relative; flex:none}
+/* moon cutout only when dark is actually active */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .theme-toggle .icon{box-shadow:inset .28em -.12em 0 0 var(--surface-2)}
+}
+:root[data-theme="dark"] .theme-toggle .icon{box-shadow:inset .28em -.12em 0 0 var(--surface-2)}
+:root[data-theme="light"] .theme-toggle .icon{box-shadow:none}
+
+.nav-toggle{display:none}
+
+/* ---------- hero -------------------------------------------------------- */
+.hero{overflow:clip; position:relative}
+.hero .wrap{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; align-items:center;
+  padding-block:clamp(3.5rem, 8vw, 6.5rem);
+}
+.hero h1{font-size:clamp(2.6rem, 6.2vw, 4.4rem); font-weight:750}
+.hero h1 em{font-style:normal; color:var(--brand); position:relative}
+/* a delayed underline draws itself beneath the last word of the headline */
+.hero h1 em::after{
+  content:""; position:absolute; left:0; right:.1em; bottom:.02em; height:.08em;
+  border-radius:99px; background:var(--accent);
+  transform:scaleX(0); transform-origin:left;
+  animation:draw-line .55s 1.05s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes draw-line{to{transform:scaleX(1)}}
+/* entrance choreography: lines rise in turn, the glass fills with tea */
+@keyframes fade-up{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
+.hero .eyebrow{animation:fade-up .65s cubic-bezier(.2,.7,.3,1) both}
+.hero h1{animation:fade-up .7s .1s cubic-bezier(.2,.7,.3,1) both}
+.hero__lede{animation:fade-up .7s .22s cubic-bezier(.2,.7,.3,1) both}
+.cta-row{animation:fade-up .7s .34s cubic-bezier(.2,.7,.3,1) both}
+.hero__facts{animation:fade-up .7s .46s cubic-bezier(.2,.7,.3,1) both}
+.hero-art{animation:fade-up .9s .25s cubic-bezier(.2,.7,.3,1) both}
+.hero__lede{font-size:1.18rem; color:var(--muted); max-width:52ch}
+.hero__facts{
+  list-style:none; display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; padding:0; margin:1.6rem 0 0;
+  color:var(--muted); font-size:.92rem;
+}
+.hero__facts li::before{content:"·"; margin-right:.6em; color:var(--brand)}
+.hero__facts li:first-child::before{content:""; margin:0}
+/* hover the cat fact and paw prints appear */
+.hero__facts li:nth-child(3){position:relative; cursor:help}
+.hero__facts li:nth-child(3)::after{
+  content:"🐾"; position:absolute; right:-1.5em; top:-1.1em;
+  opacity:0; transform:translateY(7px) rotate(-24deg);
+  transition:opacity .35s, transform .35s;
+}
+.hero__facts li:nth-child(3):hover::after{opacity:1; transform:rotate(-12deg)}
+.cta-row{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem}
+.btn{
+  display:inline-block; font-weight:700; text-decoration:none; font-size:1rem;
+  padding:.85em 1.6em; border-radius:99px; border:2px solid transparent;
+  transition:transform .15s, box-shadow .15s, background .2s;
+}
+.btn--primary{background:var(--brand); color:var(--on-brand)}
+.btn--primary:hover{background:var(--accent); color:var(--on-accent); transform:translateY(-2px); box-shadow:var(--shadow)}
+.btn--ghost{border-color:var(--line); color:var(--ink)}
+.btn--ghost:hover{border-color:var(--brand); color:var(--brand-ink); transform:translateY(-2px)}
+
+/* hero illustration: glass + saucer + steam + drifting bread ring, all CSS */
+.hero-art{position:relative; aspect-ratio:4/4.4; max-width:390px; margin-inline:auto; width:100%}
+.hero-art *{position:absolute}
+.ha-simit{
+  right:-4%; top:1%; width:56%; aspect-ratio:1; border-radius:50%;
+  background:
+    radial-gradient(closest-side, transparent 35%, #c98336 40%, #edb268 52%, #b4671f 66%, #7c3c0a 78%, transparent 79%);
+  filter:drop-shadow(0 14px 18px rgba(60,30,5,.25));
+  animation:ha-float 7s ease-in-out infinite;
+}
+.ha-simit::after{ /* a handful of sesame seeds — % positions scale with the ring */
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:
+    radial-gradient(3.2% 2.4% at 50% 9%,  #f9f0dc 96%, transparent), radial-gradient(2.8% 2.2% at 63% 12%, #e6cd9c 96%, transparent),
+    radial-gradient(3.0% 2.3% at 74% 20%, #f9f0dc 96%, transparent), radial-gradient(2.7% 2.1% at 84% 33%, #e6cd9c 96%, transparent),
+    radial-gradient(3.1% 2.4% at 89% 48%, #f9f0dc 96%, transparent), radial-gradient(2.8% 2.2% at 86% 64%, #f9f0dc 96%, transparent),
+    radial-gradient(3.0% 2.3% at 77% 78%, #e6cd9c 96%, transparent), radial-gradient(2.7% 2.1% at 63% 87%, #f9f0dc 96%, transparent),
+    radial-gradient(3.1% 2.4% at 48% 90%, #e6cd9c 96%, transparent), radial-gradient(2.8% 2.2% at 33% 85%, #f9f0dc 96%, transparent),
+    radial-gradient(3.0% 2.3% at 21% 74%, #f9f0dc 96%, transparent), radial-gradient(2.7% 2.1% at 13% 59%, #e6cd9c 96%, transparent),
+    radial-gradient(3.1% 2.4% at 12% 43%, #f9f0dc 96%, transparent), radial-gradient(2.8% 2.2% at 18% 28%, #e6cd9c 96%, transparent),
+    radial-gradient(3.0% 2.3% at 30% 16%, #f9f0dc 96%, transparent), radial-gradient(2.6% 2.0% at 41% 13%, #e6cd9c 96%, transparent),
+    radial-gradient(2.6% 2.0% at 69% 30%, #f9f0dc 96%, transparent), radial-gradient(2.6% 2.0% at 76% 55%, #e6cd9c 96%, transparent),
+    radial-gradient(2.6% 2.0% at 55% 80%, #f9f0dc 96%, transparent), radial-gradient(2.6% 2.0% at 27% 47%, #f9f0dc 96%, transparent);
+}
+@keyframes ha-float{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-14px) rotate(2deg)}
+}
+.ha-saucer{
+  left:13%; bottom:4%; width:56%; height:8%;
+  border-radius:50%;
+  background:radial-gradient(closest-side, var(--surface) 52%, var(--accent) 53% 62%, var(--surface) 63% 82%, var(--accent) 83%);
+  box-shadow:0 16px 24px -8px rgba(60,30,5,.35);
+}
+.ha-glass{
+  left:22%; bottom:6.5%; width:38%; height:52%;
+  clip-path:polygon(3% 0, 97% 0, 90% 34%, 73% 56%, 71% 68%, 78% 82%, 75% 100%, 25% 100%, 22% 82%, 29% 68%, 27% 56%, 10% 34%);
+  background:linear-gradient(100deg, rgba(255,255,255,.5), rgba(255,255,255,.08) 30%, rgba(255,255,255,.02) 55%, rgba(255,255,255,.35));
+  overflow:hidden;
+}
+.ha-tea{
+  left:0; right:0; bottom:0; height:72%;
+  background:
+    radial-gradient(120% 30% at 50% 2%, rgba(255,190,90,.85), transparent 60%),
+    linear-gradient(180deg, var(--tea-1), var(--tea-2) 85%);
+  transform-origin:bottom;
+  animation:tea-fill 1.5s .6s cubic-bezier(.25,.1,.3,1) both;
+}
+@keyframes tea-fill{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+.ha-rim{
+  left:20.5%; bottom:55.5%; width:41%; height:4%;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.65);
+  background:rgba(255,255,255,.06);
+}
+.ha-steam{left:28%; bottom:61%; width:26%; height:32%}
+.ha-steam i{
+  left:50%; bottom:0; width:34%; aspect-ratio:1/2.2; border-radius:50%;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--ink) 42%, transparent), transparent 72%);
+  opacity:0; animation:ha-rise 4.8s ease-in infinite;
+  animation-delay:calc(var(--d,0s) + 1.9s);  /* steam starts only after the glass fills */
+}
+@keyframes ha-rise{
+  0%{opacity:0; transform:translate(-50%,20%) scale(.5)}
+  15%{opacity:.6}
+  100%{opacity:0; transform:translate(calc(-50% + var(--sway,14px)), -220%) scale(1.9)}
+}
+/* warm halo behind the art */
+.hero-art::before{
+  content:""; position:absolute; inset:-8%;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand) 16%, transparent), transparent 75%);
+  border-radius:50%;
+}
+/* scroll-driven parallax — progressive enhancement (Chromium) */
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion: no-preference){
+    .hero-art{
+      animation:fade-up .9s .25s cubic-bezier(.2,.7,.3,1) both, hero-drift linear both;
+      animation-timeline:auto, scroll();
+      animation-range:normal, 0px 640px;
+    }
+  }
+}
+@keyframes hero-drift{to{transform:translateY(54px) scale(.98)}}
+
+/* ---------- ticker divider --------------------------------------------- */
+.ticker{
+  border-block:1px solid var(--line); background:var(--surface);
+  overflow:hidden; white-space:nowrap; padding-block:.75rem;
+}
+.ticker__track{display:inline-block; animation:ticker 28s linear infinite}
+/* WCAG 2.2.2: pausing isn't hover-only — the strip is focusable, focus pauses too */
+.ticker:hover .ticker__track,
+.ticker:focus-visible .ticker__track{animation-play-state:paused}
+.ticker:focus-visible{outline-offset:-3px}
+.ticker span{
+  display:inline-block; margin-inline:1.2rem; color:var(--muted);
+  font-family:var(--font-display); font-size:1.05rem; letter-spacing:.04em;
+}
+.ticker b{color:var(--brand); font-weight:400}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ---------- menu -------------------------------------------------------- */
+.menu-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));
+  gap:1.2rem; margin-top:2.5rem;
+}
+.dish{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:1.5rem 1.5rem 1.4rem; position:relative;
+  transition:transform .2s, box-shadow .2s, border-color .2s,
+             background-color .45s ease, color .45s ease;
+}
+.dish:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:color-mix(in srgb, var(--brand) 45%, var(--line))}
+/* light sweep across the card on hover (background-position — no overflow) */
+.dish::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.15) 50%, transparent 58%) no-repeat;
+  background-size:230% 100%; background-position:210% 0;
+}
+.dish:hover::after{transition:background-position .65s ease; background-position:-110% 0}
+.dish:hover .dish__emoji{animation:emoji-wobble .55s ease}
+@keyframes emoji-wobble{
+  25%{transform:translateY(.3rem) rotate(-9deg)}
+  55%{transform:translateY(.3rem) rotate(7deg)}
+  80%{transform:translateY(.3rem) rotate(-3deg)}
+  100%{transform:translateY(.3rem)}
+}
+.dish__head{display:flex; align-items:baseline; gap:.6rem}
+.dish__emoji{
+  flex:none; width:2.6rem; height:2.6rem; display:grid; place-items:center;
+  background:var(--surface-2); border-radius:12px; font-size:1.3rem;
+  transform:translateY(.3rem);
+}
+.dish h3{font-size:1.3rem; margin:0}
+/* the dish's original Turkish name, sitting under the English one */
+.dish__native{
+  display:block; margin-top:.2rem;
+  font:italic 600 .74rem/1.2 var(--font-body);
+  letter-spacing:.09em; color:var(--muted);
+}
+.dish__dots{flex:1; border-bottom:2px dotted var(--line); transform:translateY(-4px)}
+.dish__price{font-family:var(--font-display); font-weight:650; font-size:1.15rem; color:var(--brand-ink); white-space:nowrap}
+.dish p{color:var(--muted); font-size:.97rem; margin:.7rem 0 0}
+.dish__badge{
+  position:absolute; top:-.8rem; right:1rem;
+  background:var(--accent); color:var(--on-accent); font-size:.7rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; padding:.35em .9em; border-radius:99px;
+}
+
+/* ---------- ritual steps ------------------------------------------------ */
+.ritual{background:var(--surface); border-block:1px solid var(--line)}
+.steps{
+  counter-reset:step; list-style:none; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:2rem 1.6rem; margin-top:2.5rem;
+}
+.steps li{counter-increment:step; position:relative; padding-top:.4rem}
+.steps li::before{
+  content:counter(step, decimal-leading-zero);
+  display:block; font-family:var(--font-display); font-weight:750;
+  font-size:2.6rem; line-height:1; color:transparent;
+  -webkit-text-stroke:1.5px var(--brand);
+  margin-bottom:.6rem;
+}
+/* the outlined numbers gain a soft fill once revealed */
+.steps li.in::before{animation:num-fill .6s .25s both}
+@keyframes num-fill{
+  from{color:transparent; transform:translateY(6px)}
+  to  {color:color-mix(in srgb, var(--brand) 20%, transparent); transform:none}
+}
+.steps h3{font-size:1.18rem}
+.steps p{color:var(--muted); font-size:.96rem; margin:0}
+
+/* ---------- visit ------------------------------------------------------- */
+.visit .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:start}
+.visit address{font-style:normal; font-size:1.1rem; line-height:1.8}
+.visit address strong{font-family:var(--font-display); font-size:1.25rem}
+.hours{
+  width:100%; border-collapse:collapse; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow); font-size:.98rem;
+}
+.hours caption{
+  text-align:left; font-family:var(--font-display); font-weight:650; font-size:1.15rem;
+  padding:1rem 1.25rem .4rem; background:var(--surface);
+}
+.hours th,.hours td{padding:.55rem 1.25rem; text-align:left}
+.hours th{font-weight:600}
+.hours td{color:var(--muted); text-align:right}
+.hours tr[aria-current="date"] th,.hours tr[aria-current="date"] td{
+  color:var(--brand-ink); font-weight:700; background:color-mix(in srgb, var(--brand) 9%, transparent);
+}
+.hours tr[aria-current="date"] th::before{
+  content:""; display:inline-block; width:.5em; height:.5em; border-radius:50%;
+  background:var(--brand); margin-right:.55em;
+  animation:open-pulse 2.4s ease-in-out infinite;
+}
+@keyframes open-pulse{
+  0%,100%{transform:scale(1); opacity:1}
+  50%    {transform:scale(1.45); opacity:.55}
+}
+.hours tbody tr:not(:last-child){border-bottom:1px solid var(--line)}
+.visit__note{
+  margin-top:1.5rem; padding:1rem 1.25rem; border-left:4px solid var(--accent);
+  background:var(--surface-2); border-radius:0 10px 10px 0; color:var(--muted); font-size:.97rem;
+}
+
+/* ---------- subscribe --------------------------------------------------- */
+.subscribe{background:var(--surface); border-block:1px solid var(--line)}
+.subscribe .wrap{max-width:640px; text-align:center}
+.subscribe form{display:flex; gap:.6rem; margin-top:1.8rem; flex-wrap:wrap; justify-content:center}
+.subscribe .field{flex:1 1 280px; text-align:left}
+.subscribe label{display:block; font-weight:700; font-size:.85rem; margin-bottom:.4rem}
+.subscribe input{
+  width:100%; font:inherit; color:var(--ink); background:var(--bg);
+  /* darker than --line so the field boundary reaches ≥3:1 (WCAG 1.4.11) */
+  border:2px solid color-mix(in srgb, var(--muted) 55%, var(--line));
+  border-radius:10px; padding:.75em 1em;
+}
+.subscribe input:focus-visible{outline-offset:0; outline-width:2px; border-color:var(--brand)}
+.subscribe input[aria-invalid="true"]{border-color:var(--accent)}
+/* the button is pulled up by exactly the error row's height (min-height
+   1.2em × .88rem + .4rem gap) → it lines up with the input */
+.subscribe button{align-self:end; margin-bottom:1.46rem; border:none; cursor:pointer; font:inherit}
+@media (max-width:600px){
+  .subscribe button{margin-bottom:0; width:100%}
+}
+.field__error{color:var(--accent); font-weight:600; font-size:.88rem; margin:.4rem 0 0; min-height:1.2em}
+.form-status{margin-top:1rem; font-weight:700; color:var(--brand-ink); min-height:1.5em}
+.form-status.pop{animation:pop-in .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop-in{from{opacity:0; transform:scale(.88)}}
+.btn--primary:active{transform:translateY(0) scale(.97)}
+
+/* ---------- footer ------------------------------------------------------ */
+.site-footer{padding-block:2.5rem; color:var(--muted); font-size:.9rem}
+.site-footer .wrap{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center}
+.site-footer a{color:inherit}
+
+/* ---------- scroll reveal -----------------------------------------------
+   Deliberately animation + the individual `translate` property, NOT transition:
+   - animation never clobbers the elements' own `transition` lists (hover, theme fade)
+   - `translate` composes with .dish:hover's `transform` lift  */
+.reveal{opacity:0; translate:0 22px}
+.reveal.in{
+  opacity:1; translate:0;
+  animation:reveal-in .7s cubic-bezier(.2,.7,.3,1) both;
+  animation-delay:var(--rd, 0s);
+}
+@keyframes reveal-in{from{opacity:0; translate:0 22px}}
+.reveal:nth-child(2){--rd:.08s}
+.reveal:nth-child(3){--rd:.16s}
+.reveal:nth-child(4){--rd:.24s}
+.reveal:nth-child(5){--rd:.32s}
+.reveal:nth-child(6){--rd:.4s}
+
+/* ---------- responsive -------------------------------------------------- */
+@media (max-width: 860px){
+  .hero .wrap{grid-template-columns:1fr; gap:1.5rem}
+  .hero-art{max-width:300px}
+  .visit .wrap{grid-template-columns:1fr; gap:2rem}
+}
+@media (max-width: 680px){
+  .nav-toggle{
+    display:inline-flex; flex-direction:column; justify-content:center; gap:5px;
+    width:2.9rem; height:2.9rem; padding:.7rem;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:10px; cursor:pointer;
+  }
+  .nav-toggle i{display:block; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s, opacity .25s}
+  .nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .site-nav{
+    position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch;
+    background:var(--bg); border-bottom:1px solid var(--line); padding:1rem 1.25rem 1.4rem;
+    display:none;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{font-size:1.1rem; padding:.8em 1em}
+}
+
+/* ---------- reduced motion ---------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  .ha-simit,.ha-steam i,.ticker__track,
+  .hero .eyebrow,.hero h1,.hero__lede,.cta-row,.hero__facts,.hero-art,
+  .ha-tea,.hero h1 em::after,.dish:hover .dish__emoji,.steps li.in::before,
+  .hours tr[aria-current="date"] th::before,.form-status.pop{animation:none}
+  .ha-steam i{opacity:.35; transform:translate(-50%,-120%) scale(1.4)}
+  .hero h1 em::after{transform:scaleX(1)}
+  .steps li.in::before{color:color-mix(in srgb, var(--brand) 20%, transparent)}
+  .reveal,.reveal.in{opacity:1; translate:none; animation:none; transition:none}
+  .btn,.dish,.dish::after{transition:none}
+  .dish::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Demlik — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      Demlik
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <i></i><i></i><i></i>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#ritual">The ritual</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span class="icon" aria-hidden="true"></span>
+      Dark&nbsp;mode
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Kadıköy, İstanbul · since 1987</p>
+        <h1>Comfort is a glass of <em>tea</em>.</h1>
+        <p class="hero__lede">
+          Demlik is a four-table Turkish tea house on a quiet corner of Moda. We brew
+          Black Sea tea the slow way — twenty minutes, two pots, no shortcuts — and hand
+          you a sesame bread ring still warm from the bakery next door.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="#menu">See the menu</a>
+          <a class="btn btn--ghost" href="#visit">Find us</a>
+        </div>
+        <ul class="hero__facts" role="list">
+          <li>4 tables</li>
+          <li>1 wood stove</li>
+          <li>1 cat named <span lang="tr">Poğaça</span></li>
+          <li>0 wifi passwords</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" role="img"
+           aria-label="A steaming tulip-shaped glass of Turkish tea on a red-rimmed saucer, with a sesame bread ring drifting beside it.">
+        <span class="ha-simit"></span>
+        <span class="ha-saucer"></span>
+        <span class="ha-glass"><span class="ha-tea"></span></span>
+        <span class="ha-rim"></span>
+        <span class="ha-steam">
+          <i style="--d:0s;   --sway:14px"></i>
+          <i style="--d:1.6s; --sway:-12px"></i>
+          <i style="--d:3.2s; --sway:8px"></i>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- decorative ticker: focusable (focus pauses it), content hidden from AT -->
+  <div class="ticker" tabindex="0"
+       aria-label="Decorative scrolling strip of menu items — focus pauses it">
+    <div class="ticker__track" aria-hidden="true">
+      <span>turkish tea <b>·</b></span><span>sesame bread rings <b>·</b></span>
+      <span>clotted cream &amp; honey <b>·</b></span><span>eggs, tomato &amp; pepper <b>·</b></span>
+      <span>layered cheese pastry <b>·</b></span><span>turkish coffee <b>·</b></span>
+      <span>brewed rabbit-blood red <b>·</b></span><span>second glass is on the house <b>·</b></span>
+      <span>turkish tea <b>·</b></span><span>sesame bread rings <b>·</b></span>
+      <span>clotted cream &amp; honey <b>·</b></span><span>eggs, tomato &amp; pepper <b>·</b></span>
+      <span>layered cheese pastry <b>·</b></span><span>turkish coffee <b>·</b></span>
+      <span>brewed rabbit-blood red <b>·</b></span><span>second glass is on the house <b>·</b></span>
+    </div>
+  </div>
+
+  <!-- ============================== MENU ============================== -->
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">The menu</p>
+      <h2 class="section-title reveal" id="menu-title">Small menu, big comfort</h2>
+      <p class="section-lede reveal">
+        Everything below fits on one chalkboard. That's the point — we do six things,
+        and we've been doing them since 1987.
+      </p>
+
+      <div class="menu-grid">
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">🫖</span>
+            <h3>Turkish Tea <span class="dish__native" lang="tr">çay</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺15</span>
+          </div>
+          <p>Loose-leaf Black Sea tea, brewed twenty minutes in a double teapot and
+             poured rabbit-blood red. Bottomless, obviously.</p>
+          <span class="dish__badge">bottomless</span>
+        </article>
+
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">🥯</span>
+            <h3>Sesame Bread Ring <span class="dish__native" lang="tr">simit</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺25</span>
+          </div>
+          <p>Carried over from the bakery next door every hour. Crackly outside,
+             chewy inside, still warm.</p>
+        </article>
+
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">🍯</span>
+            <h3>Clotted Cream &amp; Honey
+              <span class="dish__native" lang="tr">kaymak &amp; bal</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺95</span>
+          </div>
+          <p>The proper breakfast: clotted cream thick enough to stand a spoon in,
+             pine honey, and a warm bread ring to carry both.</p>
+          <span class="dish__badge">house favorite</span>
+        </article>
+
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">🍳</span>
+            <h3>Eggs, Tomato &amp; Pepper <span class="dish__native" lang="tr">menemen</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺120</span>
+          </div>
+          <p>Eggs soft-scrambled into tomatoes and green peppers, served in the pan
+             it was cooked in. Bread included — you'll want to wipe it clean.</p>
+        </article>
+
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">🥧</span>
+            <h3>Layered Cheese Pastry <span class="dish__native" lang="tr">su böreği</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺90</span>
+          </div>
+          <p>Hand-rolled sheets of dough layered with white cheese and parsley,
+             baked until the top blisters. Sundays only, until it runs out.</p>
+          <span class="dish__badge">sundays</span>
+        </article>
+
+        <article class="dish reveal">
+          <div class="dish__head">
+            <span class="dish__emoji" aria-hidden="true">☕</span>
+            <h3>Turkish Coffee <span class="dish__native" lang="tr">türk kahvesi</span></h3>
+            <span class="dish__dots" aria-hidden="true"></span>
+            <span class="dish__price">₺60</span>
+          </div>
+          <p>Ground fine as dust, brewed slowly on embers, served with one piece of
+             Turkish delight. Fortune-telling from the grounds is self-service.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RITUAL ============================== -->
+  <section class="section ritual" id="ritual" aria-labelledby="ritual-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">The ritual</p>
+      <h2 class="section-title reveal" id="ritual-title">The twenty-minute rule</h2>
+      <p class="section-lede reveal">
+        Tea is the only thing we refuse to hurry. Four steps, no exceptions,
+        the same way since the stove was first lit.
+      </p>
+
+      <ol class="steps" role="list">
+        <li class="reveal">
+          <h3>Warm the pot</h3>
+          <p>The small pot gets a hot rinse first, so the leaves never land on cold porcelain.</p>
+        </li>
+        <li class="reveal">
+          <h3>One spoon per glass</h3>
+          <p>Loose Black Sea leaves, plus one spoon for the pot. Tea bags have never entered this building.</p>
+        </li>
+        <li class="reveal">
+          <h3>Rest, don't rush</h3>
+          <p>Fifteen to twenty minutes over gentle steam. The tea tells you when it's ready — it smells like toasted grass.</p>
+        </li>
+        <li class="reveal">
+          <h3>Pour it rabbit-blood red</h3>
+          <p>Half tea, half water, until the color is deep enough to read the room through.
+             Sugar cube optional. Second glass inevitable.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== VISIT ============================== -->
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow reveal">Visit</p>
+        <h2 class="section-title reveal" id="visit-title">Four tables, first come</h2>
+        <address class="reveal">
+          <strong>Demlik</strong><br />
+          Moda Caddesi 47<br />
+          Kadıköy, İstanbul<br />
+          <a href="tel:+902160000000">+90 216 000 00 00</a>
+        </address>
+        <p class="visit__note reveal">
+          We don't take reservations — the tables turn fast, and tea waits for no one.
+          If it's full, the second-best seat in Moda is the bench out front.
+        </p>
+      </div>
+
+      <table class="hours reveal">
+        <caption>Opening hours</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row">Monday</th><td>07:00 – 22:00</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>07:00 – 22:00</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>07:00 – 22:00</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>07:00 – 22:00</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>07:00 – 22:00</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>08:00 – 23:00</td></tr>
+          <tr data-day="0"><th scope="row">Sunday</th><td>08:00 – 23:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================== SUBSCRIBE ============================== -->
+  <section class="section subscribe" aria-labelledby="subscribe-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">The Friday pot</p>
+      <h2 class="section-title reveal" id="subscribe-title">One email, every Friday</h2>
+      <p class="section-lede reveal" style="margin-inline:auto">
+        What's brewing, what the bakery next door is making this weekend, and where Poğaça
+        the cat slept this week. No spam — we're too busy pouring tea.
+      </p>
+
+      <form id="subscribe-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 required aria-describedby="email-error" placeholder="you@example.com" />
+          <p class="field__error" id="email-error" role="alert"></p>
+        </div>
+        <button class="btn btn--primary" type="submit">Join the pot</button>
+      </form>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      Demlik is a <strong>fictional</strong> tea house, brewed for the
+      <a href="https://dev.to/challenges/frontend">DEV Frontend Challenge: Comfort Food Edition</a>.
+    </p>
+    <p>No real bread rings were harmed · MIT licensed · <span id="year"></span></p>
+  </div>
+</footer>
+
+<script>
+/* ============================== theme toggle ============================== */
+const root = document.documentElement;
+const themeToggle = document.getElementById('theme-toggle');
+const stored = localStorage.getItem('demlik-theme');
+if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === 'dark'
+                     : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncToggle = () => themeToggle.setAttribute('aria-pressed', String(isDark()));
+
+themeToggle.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  localStorage.setItem('demlik-theme', next);
+  syncToggle();
+});
+syncToggle();
+
+/* ============================== mobile nav ============================== */
+const navToggle = document.getElementById('nav-toggle');
+const nav = document.getElementById('site-nav');
+const closeNav = () => {
+  // if it closes while focus is inside, return focus to the toggle button
+  if (nav.contains(document.activeElement)) navToggle.focus();
+  nav.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+};
+
+navToggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(open));
+});
+nav.addEventListener('click', (e) => { if (e.target.matches('a')) closeNav(); });
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) closeNav();
+});
+
+/* ============================== scroll reveal ============================== */
+const reveals = document.querySelectorAll('.reveal');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+  reveals.forEach((el) => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach((el) => io.observe(el));
+}
+
+/* ============================== today's hours ============================== */
+const todayRow = document.querySelector(`.hours tr[data-day="${new Date().getDay()}"]`);
+if (todayRow) todayRow.setAttribute('aria-current', 'date');
+
+/* ============================== header shadow on scroll ============================== */
+const header = document.querySelector('.site-header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* ============================== subscribe form ============================== */
+const form = document.getElementById('subscribe-form');
+const email = document.getElementById('email');
+const emailError = document.getElementById('email-error');
+const formStatus = document.getElementById('form-status');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const value = email.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+  if (!valid) {
+    email.setAttribute('aria-invalid', 'true');
+    emailError.textContent = value === ''
+      ? 'Please enter your email address.'
+      : 'That doesn’t look like an email address — check for typos.';
+    formStatus.textContent = '';
+    email.focus();
+    return;
+  }
+  email.removeAttribute('aria-invalid');
+  emailError.textContent = '';
+  formStatus.textContent = 'Thank you! You’re on the Friday list. The first pot arrives this week. 🫖';
+  formStatus.classList.add('pop');
+  form.reset();
+});
+email.addEventListener('input', () => {
+  email.removeAttribute('aria-invalid');
+  emailError.textContent = '';
+  formStatus.classList.remove('pop');
+  formStatus.textContent = '';
+});
+
+/* ============================== footer year ============================== */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
