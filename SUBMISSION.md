@@ -65,7 +65,8 @@ Pre-publish checklist (delete before publishing):
 - [ ] Create the CodePen and replace YOUR_CODEPEN_URL_HERE
 - [ ] Upload cover.png as the post cover image
 - [ ] If AI tools assisted, add a transparency note (allowed per the rules)
-- [ ] Optional: add a license (MIT recommended) to the pen/repo
+- [x] Licensed MIT in the GitHub repo — link it in the post:
+      https://github.com/melik-bagriyanik/-DEV-s-Frontend-Challenge--Comfort-Food-Edition
 - [ ] Publish before August 16, 2026, 11:59 PM PDT with the #frontendchallenge tag
 - [ ] Team submission? List teammates' DEV handles here
 -->
